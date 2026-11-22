@@ -1,0 +1,56 @@
+---
+title: "Class Notes for Week 12"
+date: today
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    toc-expand: 1
+    toc-location: right-body
+    embed-resources: true
+    theme: cosmo
+execute:
+  freeze: auto
+---
+
+# Overview of Week 13 through Week 15
+
+## Assignments on SEM
+
+- M15 - SEM & Hypoithesis Testing with Case 31
+
+# Review Qualtrics #1-2
+
+You can prevent people from making mistakes by entering too much numbers or what they enter by controlling the content type:
+
+For example: Number, US State, Postal Code, etc. 
+
+You can recode values to hide question export tags and viarable naming so that is less confusing for the people taking the survey. 
+
+
+You also need to recode the values to change the importance fo the answer or if youw anna exclude something from the analysis.  
+
+You can control the size of the textbox so if you want them to write more you can drag it to expand it or you can drag it smaller if youw nat them to wrtie less. 
+
+#Presentation
+
+Its inevitable we will overlap with the previous presentation ebcasue we are covering the same 3 chapters but we wanna highlight the areas we did after our first presentation. 
+
+Professor is reviewing the Grading Ruberic (Like if the Data is already collected and ready to move forward)
+
+#SEM
+
+Proffessor is  reviewing the Figure 1 Model: Conceptial Model (Version 7)>
+- Demographucs: Age, Education, Inclome.  
+
+# CEP Assignments we aren't doing anymore
+
+Professor reviewed all oft hte assignments we are no longer going to be doing inc lass.  Mostly the GA, CEP and the IC assignments. 
+
+# 4_fem-CFA-V2.qmq Data Collection on positron. 
+
+His data is inside the data folder (data/fem_576.sav in example)
+
+He is reviewing how to create lists for CFA
+
+In the reviced model (4.2) you can see there are 6 options.  He ended up treating Social Community Engagement as an index. 

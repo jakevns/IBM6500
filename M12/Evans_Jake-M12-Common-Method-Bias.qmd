@@ -1,0 +1,704 @@
+---
+title: "Sources of Method Bias in Social Science Research: Article Summary"
+subtitle: "Podsakoff, MacKenzie & Podsakoff (2012)"
+author: "Jake Evans"
+date: today
+format:
+  html:
+    toc: true
+    number-sections: true
+    embed-resources: true
+---
+
+# Article Information
+
+| | |
+|---|---|
+| **Authors** | Philip M. Podsakoff (Indiana University), Scott B. MacKenzie (Indiana University), and Nathan P. Podsakoff (University of Arizona) |
+| **Title** | Sources of Method Bias in Social Science Research and Recommendations on How to Control It |
+| **Journal** | *Annual Review of Psychology*, 63, 539–569 |
+| **Year** | 2012 |
+| **DOI** | <https://doi.org/10.1146/annurev-psych-120710-100452> |
+| **Keywords** | Common method variance, response style biases, marker variable technique, instrumental variable technique, unmeasured latent variable technique |
+
+## Citation (APA)
+
+Podsakoff, P. M., MacKenzie, S. B., & Podsakoff, N. P. (2012). Sources of method bias in social science research and recommendations on how to control it. *Annual Review of Psychology, 63*, 539–569. https://doi.org/10.1146/annurev-psych-120710-100452
+
+# Purpose of the Article
+
+Method bias has been a concern since Campbell and Fiske (1959) pointed out that a score can reflect how something was measured, not just the trait itself. The main concern arises when **two or more constructs are measured using the same method**. In that case, part of their apparent relationship may come from the measurement process rather than a genuine connection.
+
+This is especially relevant because studies often rely on just one measurement method:
+
+- **Bodner (2006):** 76% of studies across six areas of psychology used only one measurement method, and 33% of the human-subjects studies relied only on self-report questionnaires.
+- **Woszczynski and Whitman (2004):** 27% of 428 articles in top information systems journals (1996–2000) relied mainly on self-report surveys.
+
+Researchers still disagree about how serious this problem is. Some see method bias as a major threat to research findings, while others, including Spector (2006) and Spector and Brannick (2009), have described it as an "urban legend."
+
+To work through that disagreement, the authors focus on four questions:
+
+1. What is a method, and what is method bias?
+2. What does the evidence say about how much method bias affects research?
+3. What procedural and statistical remedies are available, and what are their strengths and weaknesses?
+4. When is method bias most likely to be a problem, and what should researchers do about it?
+
+# What Is Method Bias?
+
+## What Is a "Method"?
+
+Researchers generally define "method" in one of two ways.
+
+| | Broad definition | Narrow definition |
+|---|---|---|
+| **Supporters** | Campbell & Fiske (1959), Fiske (1982), Edwards (2008), Podsakoff et al. (2003) | Lance et al. (2009), Sechrest et al. (2000) |
+| **What counts as method** | Item content and wording, response format, instructions, examiner characteristics, setting, rater response tendencies, item proximity, and the medium, timing, or location of measurement | Only the different approaches used to assign numbers to observations (e.g., similar item content, structure, or format) |
+| **What's excluded** | Nothing that creates systematic measurement error | Rater response tendencies, measurement occasions, situations, and (by implication) item proximity and order |
+
+: Two ways to define "method" {#tbl-method}
+
+The authors **favor the broad definition** because response styles, question characteristics, and the context of measurement can all introduce systematic error. Whether we label these influences as "method" or not, ignoring them can weaken construct validity, distort factor structures, and make relationships between constructs appear stronger or weaker than they really are.
+
+They also return to a point made by Campbell and Fiske: the distinction between a trait and a method depends on what the researcher wants to study. For example, a tendency to agree with questions might be unwanted bias in one study but the actual trait of interest in another.
+
+## Two Ways Method Factors Cause Bias
+
+The article identifies two main ways that method factors can affect research results.
+
+### 1. Biased Reliability and Validity of Measures
+
+A latent construct represents the systematic variation shared by its indicators. When method variance is not accounted for, it can be **mistaken for trait variance**. That creates several problems:
+
+- Overestimating a scale's reliability and convergent validity.
+- Underestimating corrected correlations in meta-analyses, because reliability estimates are artificially inflated (Le et al., 2009).
+- Biased estimates of other predictors in a multiple regression. Bollen (1989) showed that measurement error in one predictor can bias the effects of *other* error-free predictors, even when that error isn't shared with the criterion.
+
+### 2. Biased Relationships Between Constructs
+
+Method bias does not always push results in the same direction. It can **make a relationship look stronger, make it look weaker, or leave it unchanged**. As a result, it can:
+
+- Lead to Type I or Type II errors in hypothesis tests.
+- Give a wrong picture of how much variance is explained in a criterion.
+- Strengthen or weaken the nomological or discriminant validity of a scale.
+
+::: {.callout-note}
+Siemsen et al. (2010) and Evans (1985) showed that method bias can severely **deflate** interaction and quadratic effects, but it **cannot create** them. This distinction becomes especially important when the authors discuss their recommendations.
+:::
+
+Spector and Brannick (2009) argued that effects on item reliability and validity don't matter because they don't speak to inflated correlations. Most researchers, however, agree that **both types of bias matter and should be addressed when possible**.
+
+## Does Method Bias Affect All Measures Equally?
+
+Some statistical approaches assume that a method factor influences every measure to the same degree. The correlational marker variable technique (Lindell & Whitney, 2001), for example, assumes one unmeasured factor has an equal effect across variables.
+
+The research does not support this assumption:
+
+- Tests of method factor loadings have generally found **unequal** effects (Rafferty & Griffin, 2004, 2006; Williams et al., 2010).
+- Baumgartner and Steenkamp (2001) found that response styles accounted for **0% to 29%** of the variance in different measures.
+- Cote and Buckley (1987) estimated that method variance ranged from **22% to 41%** across different types of constructs.
+
+This is important because assuming equal effects when they are actually different can cause a statistical adjustment to **overcorrect** some measures and **undercorrect** others.
+
+# Empirical Evidence of Method Bias
+
+## Effects on Item Reliability and Validity
+
+Several meta-analyses applied confirmatory factor analysis to published multitrait–multimethod (MTMM) matrices. This allowed researchers to separate variation in survey items into trait, method, and error components.
+
+| Study | Sample | Trait | Method | Error |
+|---|---|---|---|---|
+| Cote & Buckley (1987) | 70 matrices, wide variety of constructs | 42% | 26% | 32% |
+| Williams et al. (1989)^a^ | 11 matrices, job and work environment perceptions | 48% | 25% | 21% |
+| Buckley et al. (1990) | 61 matrices, variety of constructs | 42% | 22% | 36% |
+| Doty & Glick (1998) | 28 matrices | 46% | 32% | 22% |
+| Lance et al. (2010) | 18 matrices | 40% | 18% | 42% |
+
+: Variance in items attributable to trait, method, and error (Podsakoff et al., 2012, Table 1) {#tbl-mtmm}
+
+^a^ Values are medians.
+
+Across these studies, **method factors accounted for approximately 18% to 32% of the variation in items**. That is a meaningful share of what researchers observe.
+
+Other studies examined particular sources of method bias:
+
+- **Scherpenzeel and Saris (1997):** Across 50 MTMM matrices and 601 measures, the strongest predictors of item validity and reliability included the type of construct, the form and length of the response scale, social desirability of the item, mode of data collection, the item's position in a battery, and the type of information requested.
+- **Baumgartner and Steenkamp (2001):** Across 60 measures of 11 constructs, five response styles accounted for an average of **8%** (range 0%–29%) of item variance.
+
+### Criticisms of the MTMM Evidence
+
+The authors also respond to three concerns about this evidence:
+
+1. **Overlapping matrices:** The meta-analyses share some of the same MTMM matrices, but the overlap is small (about 13%).
+2. **Confounded trait and method variance:** When traits and methods are highly correlated, method correlations might reflect a general trait (Bagozzi, 1993). Whether the average method correlation of 0.47 is high enough for this to matter is a judgment call.
+3. **Estimation problems:** CFA models of MTMM data often fail to converge or produce improper estimates. However, the studies in @tbl-mtmm only used converged, proper solutions.
+
+Taken together, the MTMM findings support the authors' conclusion that **method bias can affect both item reliability and validity**.
+
+## Effects on the Relationship Between Constructs
+
+### MTMM-Based Estimates
+
+Cote and Buckley (1988) explained that an observed correlation can be divided into trait-related and method-related portions, as long as trait, method, and error do not interact:
+
+$$
+R_{x,y} = \left(\text{true}R_{t_i,t_j}\sqrt{t_x}\sqrt{t_y}\right) + \left(\text{true}R_{m_k,m_l}\sqrt{m_x}\sqrt{m_y}\right)
+$$
+
+| Symbol | Meaning |
+|---|---|
+| $\text{true}R_{t_i,t_j}$ | Average correlation between trait *i* and trait *j* |
+| $t_x$, $t_y$ | Percent of trait variance in measures *x* and *y* |
+| $\text{true}R_{m_k,m_l}$ | Average correlation between method *k* and method *l* |
+| $m_x$, $m_y$ | Percent of method variance in measures *x* and *y* |
+
+**Worked example using Cote and Buckley (1987):**
+
+- Trait part: $0.674 \times \sqrt{0.417} \times \sqrt{0.417} = 0.281$
+- Method part: $0.484 \times \sqrt{0.263} \times \sqrt{0.263} = 0.127$
+- Inflation due to method bias: $0.127 / 0.281 \approx$ **45%**
+
+Other MTMM meta-analyses produced inflation estimates of **38%** (Buckley et al., 1990), **60%** (Lance et al., 2009), and **92%** (Doty & Glick, 1998).
+
+There are a few important qualifications to these estimates:
+
+- **They're conservative.** They come from studies that used two or more imperfectly correlated methods. If a single method were used (true method correlation = 1.00), the inflation estimates would range from **94% to 270%**.
+- **They aren't fully independent**, because the meta-analyses overlap.
+- **The estimates vary considerably** (38%–92%), but each one points to **a substantial method-bias effect**.
+
+### Method–Method Pair Estimates
+
+Sharma et al. (2009) grouped meta-analytic correlations by how susceptible the pair of methods (used for the predictor and criterion) was to method bias. In 75 samples from 48 studies of the technology acceptance model:
+
+- The mean correlation was about **0.16** when the method pair had low susceptibility and about **0.59** when it had high susceptibility.
+- About **56%** of the between-study variance was attributable to method bias.
+
+## Specific Types of Method Bias
+
+### Same vs. Different Sources
+
+The authors combined meta-analyses that compared relationships measured from the same source versus different sources.
+
+| Relationship | Same-source ρ | Different-source ρ | Ratio (same ÷ different) |
+|---|---|---|---|
+| Leader behaviors → outcome variables | 0.456 | 0.191 | 239% |
+| Personality variables → job performance | 0.312 | 0.147 | 212% |
+| Job attitudes → OCB | 0.340 | 0.230 | 148% |
+| Participative decision making → work outcomes | 0.343 | 0.165 | 208% |
+| Organizational commitment → job performance | 0.183 | 0.138 | 133% |
+| Person–organization fit → job performance | 0.283 | 0.093 | 304% |
+| OCB → performance evaluations | 0.595 | 0.323 | 184% |
+
+: Same-source vs. different-source corrected correlations (Podsakoff et al., 2012, Table 2) {#tbl-source}
+
+::: {.callout-note}
+The "% inflation" column in the article is calculated as ρ~same~ ÷ ρ~different~, so 239% means the same-source correlation is about 2.4 times as large, not 239% larger. The article's text also lists 213% and 147% for two rows that show 212% and 148% in Table 2.
+:::
+
+The pattern is clear: **many relationships appear considerably stronger when both measures come from the same source**. The authors acknowledge that part of this gap could reflect raters having different perspectives (e.g., on what counts as job performance) rather than method bias alone (Lance et al., 2010).
+
+### Response Styles
+
+Baumgartner and Steenkamp (2001) studied 10,477 consumers in 11 countries and five response styles: acquiescence, disacquiescence, extreme, midpoint, and noncontingent responding. Across 91 correlations among 14 consumer constructs, **27% of the variance in correlation size was due to response styles** (64% was due to the traits).
+
+Whether the bias increased or decreased a correlation depended on the direction of both the underlying relationship and the response-style relationship:
+
+| True correlation | Response-style correlation | Effect | Average correlation |
+|---|---|---|---|
+| Positive | Positive | Inflated 54% | 0.13 → 0.20 |
+| Negative | Negative | Inflated 67% | −0.09 → −0.15 |
+| Positive | Negative | Deflated 55% | 0.11 → 0.05 |
+| Negative | Positive | Deflated and changed sign | −0.07 → 0.01 |
+
+: Effects of response styles on correlations {#tbl-styles}
+
+### Item Proximity and Reversed Items
+
+Weijters et al. (2009) modeled correlations among all pairs of 76 items (N = 2,850) based on how far apart the items were on the questionnaire.
+
+- **Unrelated constructs:** Correlation of 0.04 when six items apart, rising to 0.09 when adjacent.
+- **Nonreversed items (same construct):** 0.35 when six or more items apart, rising to 0.62 when adjacent.
+- **Reversed items (same construct):** −0.26 when six or more items apart, shrinking to −0.06 when adjacent.
+
+In other words, placing items next to each other tends to **increase** correlations for regular items while **weakening** correlations for reverse-worded items.
+
+### Item Wording
+
+Harris and Bladen (1994) found that the average correlation among five role and job constructs was **0.21** when stress-versus-comfort wording bias was controlled, but **0.50** when it wasn't.
+
+### Item Context
+
+Harrison et al. (1996) changed the order of questions to create a positive or negative context. The correlation between outcome favorability and fairness was **0.10** in a positive context and **0.50** in a negative context. This shows how simply changing the order of questions could lead researchers to very different conclusions.
+
+### Conclusion of the Evidence
+
+Overall, the authors argue that the evidence challenges Spector and Brannick's (2009) claim that method effects are minor. Instead, it supports Johnson et al.'s (2011) position that common method variance can seriously complicate how relationships are interpreted. Editors at major journals across several fields also recognize this concern.
+
+# Procedural Remedies
+
+Procedural remedies address potential bias through **study design**, before researchers begin collecting data.
+
+| Remedy | What it does | Main limitations |
+|---|---|---|
+| **Different sources** | Gets the predictor and criterion from different people, or one from a person and the other from secondary data | Not appropriate when both variables are a person's own perceptions or attitudes; can cost more time and money; archival data may not exist |
+| **Temporal separation** | Adds a time delay between measuring the predictor and criterion | More complex and costly; attrition; other factors can change the outcome; the right delay is hard to choose |
+| **Proximal separation** | Increases physical distance between measures on the questionnaire | Longer questionnaire; filler items can create their own context effects |
+| **Psychological separation** | Uses a cover story to hide the link between predictor and criterion | Depends on a credible cover story; little direct evidence |
+| **Eliminate common scale properties** | Uses different scale types, anchors, or formats for predictor and criterion | Converting formats can change item meaning; content validity comes first |
+| **Reduce item ambiguity** | Writes clear, simple, specific items | No direct evidence on construct relationships |
+| **Reduce social desirability in wording** | Revises items judged to be socially desirable | Hard to revise without changing content; desirability relationships can be nonlinear |
+| **Balance positive and negative items** | Mixes positively and negatively worded items | Can change content; reversed items can confuse people; doesn't fully control bias |
+
+: Summary of procedural remedies {#tbl-procedural}
+
+## Obtain Measures from Different Sources
+
+Researchers can do this in two ways:
+
+1. Getting the predictor from one person and the criterion from another, or
+2. Getting one measure from a person and the other from secondary data (e.g., company records, annual reports).
+
+Using different sources helps reduce the influence of any one respondent's mindset, including the desire to be consistent, personal assumptions, social desirability, mood, and tendencies to agree or choose extreme answers.
+
+**Evidence:**
+
+- Across @tbl-source, the average corrected correlation dropped from **0.359** (same source) to **0.184** (different sources), a **49% decrease**.
+- Ostroff et al. (2002) found that separating sources cut split-level correlations between climate and satisfaction by **71%**.
+- Lowe et al. (1996): Correlation between leadership style and effectiveness fell from **0.57 to 0.19** with different sources.
+- Hülsheger et al. (2009): Relationship between team processes and team innovation fell from **0.45 to 0.23**.
+
+**Limitations:** Chan (in Brannick et al., 2010) notes that this approach is problematic for self-referential attitudes and perceptions because those perceptions may not show up in observable behavior, others may not have the chance to observe them, and others would have to infer them accurately. It can also be too expensive, archival data may not exist, and split-sample designs may leave too little statistical power.
+
+## Temporal, Proximal, or Psychological Separation
+
+Separating measures makes it harder or less appealing for respondents to rely on their earlier answers when answering later questions.
+
+| Type | How it works |
+|---|---|
+| **Temporal** | A time delay lets earlier information leave short-term memory |
+| **Proximal** | Physical distance removes common retrieval cues |
+| **Psychological** | A cover story makes earlier answers seem less relevant |
+
+: Three types of separation {#tbl-separation}
+
+### Temporal Separation
+
+**Evidence:**
+
+- Ostroff et al. (2002): No difference after a one-hour delay, but correlations were **32% lower** after a one-month delay.
+- Johnson et al. (2011): Correlation between constructs was **43% smaller** after a three-week delay (though sample differences may explain part of this).
+- Rindfleisch et al. (2008): Few significant differences after a 30- to 36-month delay at the firm level.
+
+**Disadvantages:**
+
+1. Increases the complexity and cost of the design.
+2. Lets non-method factors change the outcome during the delay.
+3. Longer delays mean more attrition.
+4. The right delay is hard to choose. Too short and it doesn't work; too long and other factors affect the criterion.
+5. Most importantly, it assumes the true relationship stays stable and that method bias fades over time. Recent research (Alessandri et al., 2010; Weijters et al., 2010a) questions whether method bias actually fades.
+
+### Proximal Separation
+
+Weijters et al. (2009) provided the most direct evidence. They recommend placing items for the same construct **at least six items apart**, separated by other constructs' measures or by buffer items.
+
+**Disadvantages:** It makes the questionnaire longer, which can cause fatigue, lower response rates, or raise costs. Filler items that are conceptually related to the focal measures can create new context effects.
+
+### Psychological Separation
+
+Although direct empirical support is limited, psychological separation is often recommended. Possible approaches include:
+
+- A **"multiple study" cover story**, telling participants several unrelated studies are being run at once (Aronson et al., 1998).
+- **Camouflaging** the predictor or criterion by embedding it among other questions.
+- **Disguising** the reason for a measure so it seems unimportant to the main study.
+
+**Disadvantage:** A cover story only helps when participants find it believable, so researchers need to develop and pretest it carefully.
+
+## Eliminate Common Scale Properties
+
+Shared scale features, including scale type, number of response options, anchor labels, and polarity, can contribute to method bias. Feldman and Lynch (1988) explain that similar formats make it more likely that thoughts used for one answer get reused for the next.
+
+**Evidence (average correlation, same format vs. different format):**
+
+| Study | Formats compared | Same | Different | Decrease |
+|---|---|---|---|---|
+| Kothandapani (1971) | Likert, Thurstone, Guttman, Guilford | 0.45 | 0.18 | 60% |
+| Arora (1982) | Likert, semantic differential, Stapel | 0.34 | 0.23 | 32% |
+| Flamer (1983), Sample A | Likert, semantic differential, Thurstone | 0.06 | 0.04 | 33% |
+| Flamer (1983), Sample B | Likert, semantic differential, Thurstone | 0.09 | 0.08 | 11% |
+| Weijters et al. (2010c) | Endpoint-only labels vs. fully labeled | 0.69 | 0.60 | 15% |
+
+: Effect of eliminating common scale properties {#tbl-scales}
+
+**Advantage:** Some response formats can be changed relatively easily (e.g., Likert to semantic differential) without changing content.
+
+**Limitation:** Converting to Thurstone or Guttman scales can change the meaning of an item. The authors stress that **content validity should take priority**, since poor content validity is an even bigger threat to construct validity than method bias (MacKenzie et al., 2011).
+
+## Improve Scale Items to Eliminate Ambiguity
+
+When questions are unclear, respondents have to decide for themselves what they mean. That can make them more likely to rely on habitual response styles (acquiescent, extreme, or midpoint). Johnson (2004) lists causes of ambiguity such as vague words ("many," "sometimes"), words with multiple meanings, multiple ideas joined together, and double negatives.
+
+**Best practices:**
+
+- Keep questions simple, specific, and concise.
+- Define ambiguous or unfamiliar terms.
+- Break multi-part questions into simpler ones.
+- Avoid vague concepts, or give examples when they're needed.
+- Avoid double-barreled questions and complicated syntax.
+- Label every scale point, not just the endpoints (Krosnick, 1991).
+
+The authors note that they did not find direct empirical evidence testing whether ambiguous wording changes relationships between constructs.
+
+## Reduce Social Desirability Bias in Item Wording
+
+Some answers seem more socially acceptable than others, and that can influence how people respond. Edwards (1970) found that judges' ratings of item desirability correlated **0.87** with how often another sample endorsed those items.
+
+**Two common procedures:**
+
+1. Have judges rate item desirability and revise the highly rated items.
+2. Correlate item responses with a social desirability scale (e.g., Paulhus, 1984) and revise items that correlate highly.
+
+**Limitations:** There's no direct evidence that these procedures reduce bias in construct relationships. Revising items without changing content is difficult, and Kuncel and Tellegen (2009) showed that the link between desirability and endorsement is often nonlinear, so a simple correlation may not be a valid indicator.
+
+## Balance Positive and Negative Items
+
+Agree–disagree questions are particularly vulnerable to **acquiescence** (agreeing too often) and **disacquiescence** (disagreeing too often). These styles inflate reliability, distort factor solutions, and can inflate or deflate correlations (Mirowsky & Ross, 1991).
+
+Including both positively and negatively worded items can help balance these tendencies, since the same response style pushes scores in opposite directions (Baumgartner & Steenkamp, 2001).
+
+**Limitations:**
+
+1. Many existing scales aren't balanced, and reversing items can change their content.
+2. Reversed items can confuse some respondents.
+3. It doesn't fully control the bias, so it should be combined with statistical remedies.
+
+# Statistical Remedies
+
+When study-design changes are not enough or cannot be implemented, researchers can also use statistical techniques to address method bias.
+
+| Technique | Identifies source of bias? | Controls measurement error? | Allows unequal effects? | Level |
+|---|---|---|---|---|
+| Unmeasured latent method factor | No | Yes | Yes | Item |
+| Correlation-based marker variable | No | No | No | Scale |
+| Regression-based marker variable | No | No | — | Scale |
+| Instrumental variable (2SLS) | No | — | — | Equation |
+| CFA marker technique | No | Yes | Yes (tested) | Item |
+| Directly measured latent method factor | Yes | Yes | Yes | Item |
+| Measured response style | Yes (response styles) | Yes | Yes | Item |
+
+: Comparison of statistical remedies {#tbl-statistical}
+
+## Unmeasured Latent Method Factor Technique
+
+This is one of the earlier latent-variable approaches (Bagozzi, 1984; Widaman, 1985) and has been used in about 50 studies. A first-order method factor is added, with the indicators of all constructs that share a method loading on it.
+
+**Advantages:**
+
+- Doesn't require measuring the specific source of bias.
+- Models the method effect at the item level.
+- Doesn't require equal method effects on each measure.
+
+**Disadvantages:**
+
+- The method factor may also capture **real relationships between constructs** other than the one hypothesized (Podsakoff et al., 2003). The authors note this could also be seen as a benefit, since it controls for all systematic sources of bias.
+- Can cause identification problems if there are few indicators per construct.
+- Assumes the method factor doesn't interact with the trait factors, which has been questioned.
+
+## Correlation-Based Marker Variable Technique
+
+Lindell and Whitney (2001) proposed the following steps:
+
+1. Choose a "marker variable" that should be theoretically unrelated to the substantive variables.
+2. Use the **smallest** correlation between the marker and the substantive variables as the estimate of method bias.
+3. Adjust each correlation between substantive variables by subtracting that estimate and dividing by (1 − estimate).
+4. Test whether the adjusted (partial) correlation is still significant.
+
+**Advantage:** It's easy to use, which helps explain why researchers use it so often.
+
+**Disadvantages (the authors list seven):**
+
+1. The marker doesn't have to share any method characteristics with the substantive variables, so it may not actually capture the bias.
+2. It assumes method bias only inflates, never deflates, relationships.
+3. It ignores measurement error in the marker correlations.
+4. It controls bias at the scale level, not the item level.
+5. It assumes no interaction between the method factor and substantive variables.
+6. It assumes the smallest correlation is a reasonable estimate of all types of method bias.
+7. It assumes **equal** method effects on every variable, which the evidence contradicts.
+
+## Regression-Based Marker Variable Technique
+
+Siemsen et al. (2010) proposed adding a marker variable to the regression that is uncorrelated with the substantive variables but affected by method bias. If the marker is modestly correlated with the substantive variables, **3 to 5 marker variables** may be needed.
+
+**Advantage:** Easy to use.
+
+**Disadvantages:** It shares the first three weaknesses of the correlational approach (ignores measurement error, scale-level control, assumes no interaction). It also only controls the net bias shared by the marker and substantive variables, only works for single-equation models, relies on a subjective judgment that markers are "theoretically unrelated," and was only analyzed for a single method factor.
+
+## Instrumental Variable Technique
+
+When the same method factor influences both a predictor and an outcome, the predictor can become correlated with the model's error term. This creates **endogeneity**, which can bias estimates from ordinary least squares (OLS) and maximum likelihood methods.
+
+Antonakis et al. (2010) suggest using **instrumental variables (IVs)** and **two-stage least squares (2SLS)**:
+
+1. **Stage 1:** Regress the endogenous predictor on the IVs to get predicted values.
+2. **Stage 2:** Regress the criterion on those predicted values.
+
+An IV must be:
+
+- **Strongly related** to the predictor it represents. Weak IVs produce biased estimates and inflated Type I error rates (Kennedy, 2008).
+- **Completely uncorrelated** with the structural error term. It should first pass a "theoretical" overidentification test based on theory and literature, then an empirical **Sargan chi-square** test.
+
+Antonakis et al. recommend using at least one more IV than there are endogenous predictors.
+
+**Advantage:** Offers a direct solution when the cause of the bias can't be identified or measured.
+
+**Disadvantages:** It's very hard to find IVs that are strongly related to the predictor but completely unrelated to the error term. If the sources of method bias can't all be identified, it's unclear how an IV could pass the theoretical test. Even a slight correlation between a weak IV and the error term can make the IV estimate **more biased than OLS**. Results also depend on which IVs are chosen, so robustness checks are needed.
+
+## CFA Marker Technique
+
+Williams et al. (2010) recommend using multiple marker variables that **share measurement features** with the main study variables. These markers serve as indicators of a latent method factor. The analysis has three phases.
+
+### Phase I: Test for Method Effects
+
+Five models are estimated and compared:
+
+| Model | Specification | Comparison and purpose |
+|---|---|---|
+| **CFA** | Marker items load on a method factor; method factor correlates with substantive constructs; method loadings on substantive indicators fixed to zero | Provides estimates used in the baseline model |
+| **Baseline** | Method–substantive correlations set to zero; marker loadings fixed at CFA estimates; method loadings on substantive indicators set to zero | The reference point for testing method effects |
+| **Method-C** | Method loadings on substantive indicators estimated but constrained to be **equal** | vs. Baseline: tests for equal (tau-equivalent) method effects |
+| **Method-U** | Method loadings on substantive indicators freely estimated | vs. Method-C: tests for **unequal** method effects |
+| **Method-R** | Same as the better of Method-C or Method-U, but substantive construct correlations fixed to baseline values | Tests whether the method factor **biases the correlations** between constructs |
+
+: The five models in Phase I of the CFA marker technique {#tbl-cfamarker}
+
+### Phase II: Reliability Decomposition
+
+Reliability for each substantive construct is calculated from the baseline model, then split into the part due to the substantive construct and the part due to the method factor.
+
+### Phase III: Sensitivity Analysis
+
+Researchers then replace the method-factor loadings with larger plausible values, drawn from their confidence intervals, to see how much the estimated construct correlations change.
+
+**Advantages:** Models method effects at the indicator level, gives a statistical test of method bias through model comparison, and tests whether effects are equal or unequal.
+
+**Disadvantages:**
+
+- It doesn't identify what kind of method bias is being controlled.
+- The meaning of the latent method factor is unclear. The marker items could all come from a real construct, so the shared variance might not be method variance at all.
+- Results depend on which marker variables are used. Few shared method characteristics means only a weak test.
+- Fixing parameters from one model in another may produce incorrect standard errors and fit statistics.
+
+## Directly Measured Latent Method Factor Technique
+
+When researchers can identify a likely source of bias in advance and measure it, they can include a latent method factor indicated by both the direct bias measures and the main study indicators. For example, Williams et al. (1996) used this to control for negative affectivity. It can be used for social desirability, positive affectivity, or any other measurable contaminating factor.
+
+**Advantages:**
+
+- Clearly identifies the source of method bias.
+- Controls for measurement error.
+- Models effects at the item level.
+- Doesn't require equal effects.
+
+**Disadvantages:** Researchers have to anticipate the most important sources of bias and include valid measures of them, which is often difficult. It also assumes the method factor doesn't interact with the substantive constructs.
+
+## Measured Response Style Technique
+
+Instead of treating response tendencies as an unknown influence, this technique measures common response styles and adjusts for them directly.
+
+**Steps:**
+
+1. Take a random sample of heterogeneous items that relate to constructs with **no meaningful nomological network**. Use at least **three sets of five items** each (Weijters et al., 2010b).
+2. Insert these as buffer items between the substantive scales, using the same scale format.
+3. Calculate each response style for each set of items.
+4. Use the scores from each item set as indicators of a latent response-style construct.
+5. Add the response-style constructs to the latent variable model and estimate their effects on the substantive measures.
+
+**Response style formulas for a 7-point Likert scale** (Weijters et al., 2008), where *f(o)* is the frequency of response option *o* and *k* is the number of items in the set:
+
+| Response style | Definition | Formula |
+|---|---|---|
+| **ARS** (acquiescence) | Agreement with both positive and negative items, before reverse scoring | $[f(5)\times1 + f(6)\times2 + f(7)\times3]/k$ |
+| **DRS** (disacquiescence) | Disagreement with both positive and negative items, before reverse scoring | $[f(1)\times3 + f(2)\times2 + f(3)\times1]/k$ |
+| **ERS** (extreme) | Proportion of most extreme responses | $[f(1) + f(7)]/k$ |
+| **MRS** (midpoint) | Proportion of midpoint responses | $f(4)/k$ |
+
+: Measuring response styles {#tbl-rs}
+
+**Cautions:**
+
+- The content of the response-style items must be independent of the substantive measures. De Beuckelaer et al. (2010) found ad hoc item sets worked worse than random heterogeneous items.
+- Use a **complete profile** of response styles, since it's hard to know in advance which one will cause bias.
+- When specifying the model, estimate covariances among the response styles and allow correlated errors for indicators built from the same item sets.
+
+Significant response-style effects provide evidence that method bias is present. If the main relationship remains significant after those effects are controlled, it cannot be explained **entirely** by the measured response styles.
+
+**Advantages:** Multiple indicators allow tests of convergent and discriminant validity, separate unique variance from the method construct, and make the model more stable. Unlike the unmeasured, marker, and CFA marker approaches, it **specifies the nature of the bias**.
+
+**Limitations:** It only controls the response styles that were measured, and it requires collecting extra data.
+
+# Recommendations
+
+The authors return to an important point from Podsakoff et al. (2003): **no single remedy works best in every situation**. Procedural and statistical remedies should be chosen based on the specific research question, the likely sources of method variance, and what's feasible. The goal is to make method bias a less convincing alternative explanation for the findings.
+
+## When Is Method Bias Likely to Be a Problem?
+
+Giving accurate survey answers requires mental effort. Krosnick (1999) argues that when a task is difficult and a respondent's ability or motivation is low, the respondent will **satisfice**. Rather than carefully interpreting a question, recalling information, forming a judgment, and choosing an answer, the respondent takes a mental shortcut.
+
+The authors suggest that respondents who satisfice are more likely to fall back on habitual answer patterns and, therefore, introduce method bias. They organize the risk factors into three groups.
+
+```{mermaid}
+%%| label: fig-satisficing
+%%| fig-cap: "Conditions that make method bias more likely (based on Podsakoff et al., 2012)"
+flowchart LR
+  A["Low ability"] --> S["Satisficing instead of optimizing"]
+  M["Low motivation"] --> S
+  T["Difficult task or easy stylistic responding"] --> S
+  S --> R["Stylistic responding"]
+  R --> B["Greater method bias"]
+```
+
+### Ability Factors
+
+- Low verbal ability or education is linked to **nondifferentiated** responding (giving every object the same rating), which also increases toward the end of a questionnaire due to fatigue (Krosnick, 1999).
+- Less experience thinking about a topic increases the tendency to pick the most recently mentioned response option (Schwarz et al., 1992).
+- Acquiescence can come from low cognitive ability, poorly differentiated cognitive structure, or uncertainty about how to respond (Baumgartner & Steenkamp, 2001).
+
+Baumgartner and Steenkamp (2001) also link personality traits to specific response styles:
+
+| Personality characteristic | Likely response style |
+|---|---|
+| Stimulation-seeking extroverts | Acquiescence (ARS), positivity bias |
+| Controlled, reflective introverts | Disacquiescence (DRS), negativity bias |
+| Rigid, dogmatic, anxious, or ambiguity-intolerant people | Extreme responding (ERS) |
+
+: Personality characteristics associated with response styles {#tbl-personality}
+
+### Motivational Factors
+
+**Factors that increase motivation to answer accurately** (Krosnick, 1999):
+
+- Need for cognition.
+- Desire for self-expression, intellectual challenge, self-understanding, or emotional catharsis.
+- Desire to help employers, manufacturers, or governments make better decisions.
+
+**Factors that decrease motivation:**
+
+- Feeling that the questions are unimportant or that answers won't matter.
+- Being required to participate (e.g., for a course requirement).
+- Fatigue from a long questionnaire.
+- Disliking the interviewer, experimenter, or survey sponsor.
+
+Researchers should also consider conditions that encourage specific biases:
+
+- **Social desirability:** More likely when answers have serious social consequences, threaten self-esteem, increase defensiveness, or reward presenting a good impression.
+- **Midpoint responding:** More likely when respondents are suspicious about how their data will be used.
+- **Noncontingent (careless) responding:** More likely when respondents want to leave, want to rebel against the procedure, or don't want to put in the effort.
+- **Implicit theories:** If respondents believe two constructs are related, they may answer to be consistent with that belief.
+
+### Task Factors
+
+Certain features of a questionnaire make accurate responding more difficult:
+
+- **Complex, abstract questions** are harder than simple, concrete ones and are more likely to increase shared systematic error (Doty & Glick, 1998).
+- **Item ambiguity**, such as undefined terms, vague concepts without examples, complicated syntax, double-barreled questions, or labeling only the scale endpoints.
+
+Other features make it easier to answer mechanically instead of thinking through each question:
+
+- Earlier answers are easy to see or remember (common in paper surveys and often in online surveys).
+- Items are grouped together by construct.
+- Items are grouped by scale type with the same number of points, the same anchors, and no reversed wording, which makes extreme or midpoint responding easier.
+
+## What Can Be Done to Mitigate the Problem?
+
+### Procedural Remedies
+
+The overall goal is to **help respondents answer accurately, give them a reason to do so, and make the task easier to complete**.
+
+**Increase ability to answer accurately:**
+
+- Match the difficulty of the questions to respondents' capabilities.
+- Don't ask respondents to "tell more than they can know," such as their motives or the effects of situational factors on their behavior (Nisbett & Wilson, 1977).
+- Use clear, concise language, define terms, give examples, avoid double-barreled items, and label all scale points.
+
+**Increase motivation to answer accurately:**
+
+- Write a good cover story and instructions (e.g., "we value your opinion," "tell us what you think").
+- Reduce social desirability and defensiveness through anonymity, telling respondents there are no right or wrong answers, and noting that people have different opinions.
+- Explain how the information will be used or how it will benefit respondents or their organization.
+- Promise feedback, which can motivate respondents seeking self-understanding.
+- Get endorsement from senior management.
+- Keep the questionnaire short and minimize redundancy. When multiple items per construct are needed, vary the wording instead of just using synonyms.
+
+**Decrease motivation to respond stylistically (make it harder):**
+
+- Balance positively and negatively worded items, as long as content validity is kept and items aren't confusing.
+- Separate items to remove proximity effects, if the questionnaire is long enough.
+- Vary scale types and anchor labels where it's conceptually appropriate.
+
+**If biases remain** (e.g., self-deception, memory, or perceptual biases), use **different sources** for the predictor and criterion. This works best when multiple observers have access to the same information and the phenomenon isn't self-referential. Otherwise, it can introduce information or attribution biases.
+
+**If separate sources aren't feasible**, separate the measurements:
+
+| Separation | When it's appropriate | How it helps |
+|---|---|---|
+| **Temporal** | The phenomenon isn't short-lived, involves long-term memory, attrition is unlikely, and it's affordable. The delay must be long enough to clear short-term memory. | Allows forgetting and breaks the link between cues |
+| **Methodological** | Different scale properties, response modes, or locations don't change the meaning of measures, and the questionnaire is long enough | Makes stylistic responding harder, removes retrieval cues, and limits reliance on earlier answers |
+| **Psychological** | A credible cover story is possible, and it doesn't cause a delay longer than the phenomenon lasts | Makes predictor answers seem less useful as cues for criterion answers |
+
+: Choosing a type of separation {#tbl-mitigate}
+
+Psychological separation doesn't address how accessible earlier answers are in memory, so the authors suggest combining it with a temporal delay long enough to clear short-term memory.
+
+### Statistical Remedies
+
+If researchers still have concerns about method bias after addressing study design, the authors suggest considering statistical remedies in the following order:
+
+```{mermaid}
+%%| label: fig-stat-decision
+%%| fig-cap: "Recommended order for choosing a statistical remedy (based on Podsakoff et al., 2012)"
+flowchart TD
+  A{"Is the specific source of bias known and measurable?"} -->|"Yes, a particular factor"| B["Directly measured latent method factor"]
+  A -->|"Yes, response styles"| C["Measured response style technique (Weijters et al., 2008)"]
+  A -->|No| D["CFA marker technique or common (unmeasured) method factor"]
+  D --> E["Instrumental variable technique: possible in principle, hard in practice"]
+```
+
+1. **First choice: directly measured latent method factor or measured response style technique.** Both control measurement error and specify the nature of the bias. Use the first for a particular source with a valid measure, and the second for response styles.
+2. **If the source is unknown or can't be measured: CFA marker technique or common method factor technique.** Both control measurement error but don't identify the type of bias. The CFA marker technique requires including appropriate marker variables, while the common method factor needs no extra measures but may capture real trait variance.
+3. **Instrumental variable technique.** Would be effective if done properly, but finding valid IVs is extremely difficult. Weak or contaminated IVs can produce more bias than OLS.
+
+### Additional Approaches
+
+- **Test interaction or quadratic effects.** Because method bias can deflate but **cannot create** quadratic and interaction effects (Evans, 1985; Siemsen et al., 2010), a significant interaction or quadratic effect can't be explained by method bias.
+- **Manipulate potential sources of bias** (Chan, in Brannick et al., 2010). Identify likely sources, manipulate them in the study design, and test whether the relationships hold across conditions. Combined with statistical techniques, this is a powerful way to detect and control method bias.
+
+# Conclusion
+
+The authors acknowledge that researchers do not completely agree on how to define "method" or "method bias." Still, the evidence suggests that method bias **can meaningfully affect reliability, validity, and the relationships observed between constructs**. The practical lesson is to choose procedural and statistical safeguards that fit the research question and study design.
+
+# Key Takeaways
+
+1. **Method bias comes from systematic error in how something is measured.** The authors use a broad definition that includes rater response styles, item characteristics, item context, and measurement context.
+
+2. **Method bias creates two main problems.** It distorts the reliability and validity of individual measures, and it can inflate, deflate, or leave unchanged the relationships between constructs.
+
+3. **Method effects are usually unequal across measures.** Techniques that assume equal effects, like the correlational marker variable technique, can overcorrect some relationships and undercorrect others.
+
+4. **The size of these effects is hard to ignore.** About 18%–32% of item variance is due to method factors, and MTMM-based estimates suggest correlations between traits are inflated by roughly 38%–92% (and more with a single method).
+
+5. **Same-source data can make relationships look much stronger.** Same-source correlations were about 1.3 to 3 times larger than different-source correlations across several common research areas.
+
+6. **Even small questionnaire design choices matter.** Item proximity, wording, order, and shared scale formats can all noticeably change the correlations we observe.
+
+7. **Procedural remedies come first.** Different sources, temporal/proximal/psychological separation, varied scale formats, clear items, reduced social desirability, and balanced wording all help, but each has practical limits.
+
+8. **Statistical remedies are a follow-up.** The preferred techniques are the directly measured latent method factor and the measured response style technique, followed by the CFA marker or common method factor techniques. Instrumental variables are hard to use correctly.
+
+9. **Method bias is most likely when respondents satisfice.** Low ability, low motivation, and difficult tasks (or tasks that make stylistic responding easy) all increase the risk.
+
+10. **There is no one-size-fits-all solution.** The right combination of procedural and statistical controls depends on the research question, the likely sources of bias, and what's feasible.
+
+# Appendix
+
+## Project Links
+
+- [GitHub Repository](https://github.com/jakevns/IBM6500/tree/main/M12)
+- [GitHub Pages Website](https://jakevns.github.io/IBM6500/M12/Evans_Jake-M12-Common-Method-Bias.html)
