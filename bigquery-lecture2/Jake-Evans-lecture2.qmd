@@ -1,0 +1,361 @@
+---
+title: "Intermediate/Advanced BigQuery for GA4"
+subtitle: "Lecture 2 — CTEs, UNNEST, Aggregations, Joins, Window Functions & Approximate Functions"
+author: "Jake Evans"
+date: today
+date-format: long
+format:
+  html:
+    embed-resources: true
+    toc: true
+    toc-depth: 3
+    toc-location: left
+    number-sections: true
+    theme: cosmo
+    highlight-style: github
+    code-copy: true
+---
+
+# Introduction
+
+This report walks through ten intermediate/advanced BigQuery queries run against the public GA4 sample ecommerce dataset (`bigquery-public-data.ga4_obfuscated_sample_ecommerce`), which has data from November 1, 2020 to January 31, 2021. Each query is followed by an explanation and a screenshot of its output.
+
+# CTEs (WITH) to Structure Logic
+
+A CTE (Common Table Expression) creates a named "mini table" inside a query so complex logic can be built in readable steps.
+
+## Query 1: Total Users and New Users
+
+```sql
+WITH UserInfo AS (
+  SELECT
+    user_pseudo_id,
+    MAX(IF(event_name IN ('first_visit', 'first_open'), 1, 0)) AS is_new_user
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20201101' AND '20201130'
+  GROUP BY user_pseudo_id
+)
+SELECT
+  COUNT(*) AS total_users,
+  SUM(is_new_user) AS new_users
+FROM UserInfo;
+```
+
+### What it does
+
+The CTE `UserInfo` collapses all November 2020 events to one row per user and flags the user as new (`1`) if they triggered a `first_visit` or `first_open` event. The outer query then counts every row (total users) and sums the flag (new users).
+
+### Output
+
+![Query 1 results in BigQuery](images/q1.png){fig-align="center"}
+
+**Interpretation:** November 2020 had **79,421 total users**, and **71,734 (about 90%)** were new. Most visitors to the store that month were first-time visitors.
+
+# Arrays and UNNEST
+
+GA4 stores many fields inside arrays, most notably `event_params` (key/value pairs) and `items` (products in ecommerce events). `UNNEST` opens these arrays so they can be queried.
+
+## Query 2: Scalar Subquery Extraction (Pattern A)
+
+```sql
+SELECT
+  TIMESTAMP_MICROS(event_timestamp) AS event_time,
+  (
+    SELECT value.string_value
+    FROM UNNEST(event_params)
+    WHERE key = 'page_location'
+    LIMIT 1
+  ) AS page_location
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE event_name = 'page_view'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201202'
+LIMIT 50;
+```
+
+### What it does
+
+For each `page_view` event on December 1–2, 2020, a scalar subquery unnests `event_params`, finds the `page_location` key, and returns its string value as a single column. Because the subquery returns one value per event, the row count stays at one row per event. `TIMESTAMP_MICROS` converts the raw microsecond timestamp into a readable date-time.
+
+### Output
+
+![Query 2 results in BigQuery](images/q2.png){fig-align="center"}
+
+**Interpretation:** The query returned 50 page views, each with a timestamp and the full `page_location` URL on shop.googlemerchandisestore.com. There is no `ORDER BY`, so BigQuery returns whichever 50 rows it reads first (here, all from December 2). The rows are not in time order.
+
+## Query 3: Flattening Items for Item-Level Analysis (Pattern B)
+
+```sql
+SELECT
+  event_date,
+  item.item_name,
+  COUNT(*) AS item_rows
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*` e,
+  UNNEST(e.items) AS item
+WHERE e.event_name = 'purchase'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY event_date, item.item_name
+ORDER BY item_rows DESC
+LIMIT 20;
+```
+
+### What it does
+
+Placing `UNNEST(e.items)` in the `FROM` clause creates one row for every item in every December 2020 purchase event. The query then counts item rows by date and product name and returns the 20 highest date–product combinations. This changes the grain of the data from event-level to item-row-per-event.
+
+### Output
+
+![Query 3 results in BigQuery](images/q3.png){fig-align="center"}
+
+**Interpretation:** The highest item-row count was **Gift Card - $25.00 on Dec 10 (28 rows)**, followed by **Google Camp Mug Ivory on Dec 9 (24)** and **Super G Unisex Joggers on Dec 17 (21)**. Several products appear on more than one date, which suggests mid-December holiday purchase spikes.
+
+# STRING_AGG and ARRAY_AGG
+
+These functions combine many values into a single row per group: `STRING_AGG` produces a delimited text string, while `ARRAY_AGG` produces an array.
+
+## Query 4: Event Names Seen Per Day (STRING_AGG)
+
+```sql
+SELECT
+  event_date,
+  STRING_AGG(DISTINCT event_name, ', ' ORDER BY event_name) AS events_seen
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201203'
+GROUP BY event_date
+ORDER BY event_date;
+```
+
+### What it does
+
+For December 1–3, 2020, the query groups events by date and combines every distinct event name into one alphabetized, comma-separated string, giving a quick snapshot of which event types fired each day.
+
+### Output
+
+![Query 4 results in BigQuery](images/q4.png){fig-align="center"}
+
+**Interpretation:** Each day comes back as one row with an alphabetized list of event types. December 1 includes ecommerce funnel events (`add_to_cart`, `begin_checkout`, `add_shipping_info`, `add_payment_info`, `purchase`) along with engagement events (`page_view`, `scroll`, `click`, `select_item`).
+
+## Query 5: Items Added to Cart per User (ARRAY_AGG Use Case 1)
+
+```sql
+SELECT
+  user_pseudo_id,
+  ARRAY_AGG(item.item_name) AS items_added_to_cart
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`,
+  UNNEST(items) AS item
+WHERE event_name = 'add_to_cart'
+  AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY user_pseudo_id
+ORDER BY user_pseudo_id
+LIMIT 10;
+```
+
+### What it does
+
+The query unnests the items in every December 2020 `add_to_cart` event, then uses `ARRAY_AGG` to gather all item names each user added into a single array. The result is one row per user with a nested list of products, shown for the first 10 users.
+
+### Output
+
+![Query 5 results in BigQuery](images/q5.png){fig-align="center"}
+
+**Interpretation:** Each row is one user with a nested array of products. The first user added several items, including Google Speckled Beanie Navy, Google Youth FC Tee Charcoal and Android Iconic Hat Green. BigQuery shows the array values stacked vertically inside one row.
+
+## Query 6: Session-Level Cart Summary (ARRAY_AGG Use Case 2)
+
+```sql
+WITH add_to_cart AS (
+  SELECT
+    user_pseudo_id,
+    (
+      SELECT value.int_value
+      FROM UNNEST(event_params)
+      WHERE key = 'ga_session_id'
+    ) AS session_id,
+    TIMESTAMP_MICROS(event_timestamp) AS event_timestamp,
+    i.item_id,
+    i.item_name,
+    i.quantity,
+    i.price
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`,
+    UNNEST(items) AS i
+  WHERE event_name = 'add_to_cart'
+    AND _TABLE_SUFFIX BETWEEN '20210101' AND '20211231'  -- cost control
+)
+SELECT
+  user_pseudo_id,
+  session_id,
+  COUNT(*) AS total_add_to_cart_events,
+  ARRAY_AGG(
+    STRUCT(item_id, item_name, quantity, price, event_timestamp)
+    ORDER BY quantity DESC, event_timestamp ASC
+    LIMIT 10
+  ) AS cart_items
+FROM add_to_cart
+WHERE session_id IS NOT NULL   -- filter nulls
+GROUP BY user_pseudo_id, session_id;
+```
+
+### What it does
+
+The CTE combines both UNNEST patterns: a scalar subquery pulls `ga_session_id` from `event_params`, and `UNNEST(items)` flattens each add-to-cart event into item rows. The outer query groups by user and session, counts add-to-cart item rows, and builds an array of item `STRUCT`s (ID, name, quantity, price, timestamp), sorted by quantity and capped at 10 per session. Sessions with no ID are excluded. Since the dataset ends January 31, 2021, only January 2021 data is returned.
+
+### Output
+
+![Query 6 results in BigQuery](images/q6.png){fig-align="center"}
+
+**Interpretation:** The query returned **4,537 user–session rows** for January 2021. Each row shows the session ID, the number of add-to-cart item rows, and a nested `cart_items` array (columns such as `cart_items.item_id`). Many sessions in the first rows have just one add-to-cart item.
+
+# Joins
+
+Joins combine results from two tables based on matching keys. An `INNER JOIN` keeps only matched rows; a `LEFT JOIN` keeps every row from the left table even when there is no match.
+
+## Query 7: Daily Users Joined with Daily Purchases
+
+```sql
+WITH daily_users AS (
+  SELECT
+    event_date,
+    COUNT(DISTINCT user_pseudo_id) AS users
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY event_date
+),
+daily_purchases AS (
+  SELECT
+    event_date,
+    COUNT(DISTINCT
+      (SELECT value.string_value
+       FROM UNNEST(event_params)
+       WHERE key = 'transaction_id')
+    ) AS purchases    -- distinct transactions
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE event_name = 'purchase'
+    AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY event_date
+)
+SELECT
+  u.event_date,
+  u.users,
+  IFNULL(p.purchases, 0) AS purchases,
+  ROUND(
+    IFNULL(p.purchases, 0) / NULLIF(u.users, 0) * 100, 2
+  ) AS conversion_rate_pct
+FROM daily_users u
+LEFT JOIN daily_purchases p
+  ON u.event_date = p.event_date
+ORDER BY u.event_date;
+```
+
+### What it does
+
+Two CTEs calculate daily unique users and daily distinct transactions for December 2020. A `LEFT JOIN` on `event_date` keeps every day from `daily_users`, and `IFNULL` turns days without purchases into `0`. The conversion rate is purchases divided by users, multiplied by 100; `NULLIF` prevents division by zero.
+
+### Output
+
+![Query 7 results in BigQuery](images/q7.png){fig-align="center"}
+
+**Interpretation:** The query returned 31 rows, one for each day in December. Daily conversion in the first week ranged from **1.39% (Dec 6: 41 purchases / 2,948 users)** to **2.73% (Dec 5: 84 / 3,082)**. On Dec 1 the store had 4,308 users and 96 transactions (2.23%).
+
+# Window Functions and QUALIFY
+
+Window functions calculate values across a set of related rows without collapsing them into one row per group. `QUALIFY` filters on the result of a window function, the way `HAVING` filters on an aggregate.
+
+## Query 8: Top 3 Event Types per Day (RANK + QUALIFY)
+
+```sql
+WITH daily_event_counts AS (
+  SELECT
+    event_date,
+    event_name,
+    COUNT(*) AS events
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201207'
+  GROUP BY event_date, event_name
+)
+SELECT
+  event_date,
+  event_name,
+  events,
+  RANK() OVER (PARTITION BY event_date ORDER BY events DESC) AS rnk
+FROM daily_event_counts
+QUALIFY rnk <= 3
+ORDER BY event_date, rnk;
+```
+
+### What it does
+
+The CTE counts events by date and event name for December 1–7, 2020. `RANK()` with `PARTITION BY event_date` ranks event types within each day from most to least frequent, and `QUALIFY rnk <= 3` keeps only the top three per day.
+
+### Output
+
+![Query 8 results in BigQuery](images/q8.png){fig-align="center"}
+
+**Interpretation:** The query returned 21 rows (7 days × 3 events). On each day shown, the top three events were **page_view, user_engagement and scroll**. On December 1 the counts were 21,511, 19,069 and 8,629.
+
+## Query 9: Rolling 7-Day Average of Daily Purchases
+
+```sql
+WITH daily_purchases AS (
+  SELECT
+    PARSE_DATE('%Y%m%d', event_date) AS dt,
+    COUNT(*) AS purchases
+  FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+  WHERE event_name = 'purchase'
+    AND _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+  GROUP BY dt
+)
+SELECT
+  dt,
+  purchases,
+  AVG(purchases) OVER (
+    ORDER BY dt
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  ) AS purchases_7d_avg
+FROM daily_purchases
+ORDER BY dt;
+```
+
+### What it does
+
+The CTE converts the `event_date` string to a true `DATE` with `PARSE_DATE` and counts purchase events per day in December 2020. The window function averages each day's purchases with the six days before it, producing a rolling 7-day average that smooths out daily spikes. The first six days average fewer than seven days because there is no earlier data in the range.
+
+### Output
+
+![Query 9 results in BigQuery](images/q9.png){fig-align="center"}
+
+**Interpretation:** The query returned 31 days. On Dec 1, 107 purchases gives a 7-day average of 107.0 because there are no earlier days in the range. By Dec 6 (42 purchases), the rolling average had dropped to 84.0, which shows how the average smooths out daily swings. This query counts purchase *events* (107 on Dec 1), while Query 7 counts *distinct transactions* (96), so the two numbers don't match.
+
+# Approximate Functions
+
+Approximate aggregate functions return "close enough" answers much faster and more cheaply on very large datasets.
+
+## Query 10: Approximate Distinct Users per Event Type
+
+```sql
+SELECT
+  event_name,
+  APPROX_COUNT_DISTINCT(user_pseudo_id) AS approx_users
+FROM `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`
+WHERE _TABLE_SUFFIX BETWEEN '20201201' AND '20201231'
+GROUP BY event_name
+ORDER BY approx_users DESC
+LIMIT 15;
+```
+
+### What it does
+
+For December 2020, the query estimates the number of unique users who triggered each event type using `APPROX_COUNT_DISTINCT`, then lists the 15 event types with the most users. The estimate is typically within about 1% of an exact `COUNT(DISTINCT ...)` while using far fewer resources.
+
+### Output
+
+![Query 10 results in BigQuery](images/q10.png){fig-align="center"}
+
+**Interpretation:** The query returned 15 event types. **page_view (~104,837 users)** and **session_start (~104,243)** reached almost every user, followed by first_visit (~97,528), user_engagement (~82,820), scroll (~49,664) and view_promotion (~38,659).
+
+# Conclusion
+
+These queries cover core intermediate BigQuery techniques for GA4 data: structuring logic with CTEs, extracting and flattening nested arrays with `UNNEST`, aggregating values with `STRING_AGG` and `ARRAY_AGG`, combining tables with `LEFT JOIN`, ranking and smoothing data with window functions and `QUALIFY`, and speeding up large counts with approximate functions.
+
+# Appendix
+
+- **Published report (GitHub Pages):** [https://YOUR-USERNAME.github.io/YOUR-REPO/Jake-Evans-lecture2.html](https://YOUR-USERNAME.github.io/YOUR-REPO/Jake-Evans-lecture2.html)
+- **GitHub repository:** [https://github.com/YOUR-USERNAME/YOUR-REPO](https://github.com/YOUR-USERNAME/YOUR-REPO)
