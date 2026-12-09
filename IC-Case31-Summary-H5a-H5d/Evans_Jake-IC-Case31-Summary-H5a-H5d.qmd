@@ -1,0 +1,264 @@
+---
+title: "Case 31: Summary of Data Analysis"
+subtitle: "H5a - H5d - Employees Federal Credit Union"
+author: "Jake Evans"
+date: today
+format:
+  html:
+    theme: cosmo
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    code-fold: true
+    code-summary: "Show R code"
+    code-tools: true
+    embed-resources: true
+    fig-width: 8
+    fig-height: 4.5
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+
+library(tidyverse)
+library(haven)
+library(car)
+library(lmtest)
+library(knitr)
+
+theme_set(theme_minimal(base_size = 13))
+
+# Cleaned data provided for Case 31 (Case 31 Data_efcu_4.sav)
+case31 <- read_sav("Case31_Data_efcu_4.sav") |>
+  zap_labels() |>
+  rename(q37r = Q37_r)
+
+# Members with a valid rating on the DV and all four IVs
+h5 <- case31 |>
+  select(q37r, q31, q32, q33, q34) |>
+  drop_na()
+
+fmt_p <- function(p) ifelse(p < .001, "< .001", sub("^0", "", sprintf("%.3f", p)))
+# Inline version: adds "=" unless p < .001
+fmt_pe <- function(p) ifelse(p < .001, "< .001", paste("=", fmt_p(p)))
+```
+
+# Data and Measures
+
+-   **Data:** `Case 31 Data_efcu_4.sav` (cleaned data provided for the case), *N* = `r nrow(case31)` members; `r nrow(h5)` members gave a valid rating on q37r and are used in the analysis.
+-   **Recoded variable used:** q37r, overall rating of the credit union's management and operation (1 = Very Poor to 5 = Excellent; "No opinion" set to missing).
+
+# H5a - H5d: Factors Affecting Attitudes toward Credit Union Operational Efficiency
+
+> **H5a:** Member belief that the CU keeps personal financial information confidential will positively influence the overall attitude toward the credit union's operational efficiency.
+>
+> **H5b:** Loan application processing promptness will positively influence the overall attitude toward the credit union's operational efficiency.
+>
+> **H5c:** Member satisfaction with the level of financial services in meeting needs will positively influence the overall attitude toward the credit union's operational efficiency.
+>
+> **H5d:** Loan application simplicity and easiness will positively influence the overall attitude toward the credit union's operational efficiency.
+
+-   **Constructs and roles:**
+    1.  Overall managerial and operational efficiency (DV)
+    2.  Confidentiality of personal financial information (IV, H5a)
+    3.  Loan application processing promptness (IV, H5b)
+    4.  Adequacy of financial services in meeting needs (IV, H5c)
+    5.  Simplicity and easiness of loan application (IV, H5d)
+-   **Operationalization:** q37r (DV); q31, q32, q33, q34 (IVs)
+-   **Scale:** all are interval (q37r: 1 = Very Poor to 5 = Excellent; q31 - q34: 1 = Strongly Disagree to 5 = Strongly Agree)
+-   **Statistics:** descriptive statistics and separate visualization, followed by a multiple regression. A multiple regression fits because all four hypotheses share the same interval DV and each has an interval IV. One model tests every IV at once and estimates the effect of each IV while holding the other three constant.
+
+## Descriptive Statistics
+
+```{r}
+#| label: tbl-h5-desc
+#| tbl-cap: "Descriptive statistics for the DV and IVs (members with a valid q37r)"
+
+h5 |>
+  pivot_longer(everything(), names_to = "Variable", values_to = "y") |>
+  mutate(Variable = factor(Variable, levels = c("q37r", "q31", "q32", "q33", "q34"))) |>
+  group_by(Variable) |>
+  summarise(n = n(), Mean = round(mean(y), 2), SD = round(sd(y), 2),
+            Min = min(y), Max = max(y)) |>
+  mutate(Variable = c("q37r: Overall rating of CU management and operation (DV)",
+                      "q31: CU keeps my financial information confidential",
+                      "q32: CU is prompt in processing loan applications",
+                      "q33: CU's financial services meet members' needs",
+                      "q34: CU loan applications are simple and easy")) |>
+  kable()
+```
+
+## Checking Assumptions of Multiple Regression
+
+```{r}
+#| label: h5-model
+
+lm_model <- lm(q37r ~ q31 + q32 + q33 + q34, data = h5)
+```
+
+### Linearity
+
+```{r}
+#| label: fig-h5-linearity
+#| fig-cap: "Each IV plotted against the overall rating of operational efficiency (q37r), points jittered"
+#| fig-height: 6
+
+h5 |>
+  pivot_longer(q31:q34, names_to = "IV", values_to = "x") |>
+  mutate(IV = dplyr::recode(IV,
+                            q31 = "q31: Confidentiality",
+                            q32 = "q32: Loan processing promptness",
+                            q33 = "q33: Services meet needs",
+                            q34 = "q34: Loan application simplicity")) |>
+  ggplot(aes(x, q37r)) +
+  geom_jitter(width = 0.15, height = 0.15, alpha = 0.5, color = "grey40") +
+  geom_smooth(method = "lm", color = "#2a78d6") +
+  facet_wrap(~IV) +
+  labs(x = "IV (1 = Strongly Disagree, 5 = Strongly Agree)",
+       y = "q37r (1 = Very Poor, 5 = Excellent)")
+```
+
+```{r}
+#| label: fig-h5-crplots
+#| fig-cap: "Partial residual plots (each IV controlling for the other three)"
+#| fig-height: 6
+
+crPlots(lm_model)
+```
+
+### Independence
+
+-   $H_0$: there is no first-order autocorrelation in the residuals
+-   $H_A$: the residuals are autocorrelated
+
+```{r}
+#| label: h5-dw
+
+h5_dw <- dwtest(lm_model)
+h5_dw
+```
+
+### Homoscedasticity
+
+-   $H_0$: the errors have constant variance
+-   $H_A$: the errors have non-constant variance
+
+```{r}
+#| label: fig-h5-resid
+#| fig-cap: "Residuals vs. fitted values"
+
+plot(lm_model, which = 1)
+```
+
+```{r}
+#| label: h5-bp
+
+h5_bp <- bptest(lm_model)
+h5_bp
+```
+
+### Normality of Residuals
+
+-   $H_0$: the residuals are normally distributed
+-   $H_A$: the residuals are not normally distributed
+
+```{r}
+#| label: fig-h5-qq
+#| fig-cap: "Normal Q-Q plot of residuals"
+
+qqnorm(residuals(lm_model))
+qqline(residuals(lm_model), col = "#2a78d6")
+```
+
+```{r}
+#| label: h5-shapiro
+
+h5_shapiro <- shapiro.test(residuals(lm_model))
+h5_shapiro
+```
+
+### Multicollinearity
+
+-   VIF \> 5: possible multicollinearity; VIF \> 10: strong multicollinearity
+
+```{r}
+#| label: h5-vif
+
+h5_vif <- vif(lm_model)
+h5_vif
+```
+
+### Outliers and Influential Observations
+
+```{r}
+#| label: fig-h5-cooks
+#| fig-cap: "Cook's distance"
+
+plot(lm_model, which = 4)
+```
+
+## Multiple Regression
+
+```{r}
+#| label: h5-regression
+
+h5_sum <- summary(lm_model)
+h5_sum
+```
+
+```{r}
+#| label: tbl-h5-reg
+#| tbl-cap: "Multiple regression of overall operational efficiency (q37r) on q31 - q34"
+
+h5_coef <- as.data.frame(h5_sum$coefficients)
+h5_beta <- coef(lm(scale(q37r) ~ scale(q31) + scale(q32) + scale(q33) + scale(q34), data = h5))
+
+tibble(
+  Variable = c("(Intercept)",
+               "q31: Confidentiality (H5a)",
+               "q32: Loan processing promptness (H5b)",
+               "q33: Services meet needs (H5c)",
+               "q34: Loan application simplicity (H5d)"),
+  B    = round(h5_coef$Estimate, 3),
+  SE   = round(h5_coef$`Std. Error`, 3),
+  Beta = c(NA, round(h5_beta[-1], 3)),
+  t    = round(h5_coef$`t value`, 2),
+  p    = fmt_p(h5_coef$`Pr(>|t|)`),
+  VIF  = c(NA, round(h5_vif, 2))
+) |>
+  kable(na = "")
+```
+
+## Insights about H5a - H5d
+
+```{r}
+#| label: h5-inline
+
+f    <- h5_sum$fstatistic
+f_p  <- pf(f[1], f[2], f[3], lower.tail = FALSE)
+b    <- round(h5_coef$Estimate, 2)
+p    <- h5_coef$`Pr(>|t|)`
+```
+
+::: callout-note
+## Insights about H5a - H5d
+
+-   The model is significant (*F*(`r f[2]`, `r f[3]`) = `r round(f[1], 2)`, *p* `r fmt_pe(f_p)`) and the four IVs together explain `r round(h5_sum$r.squared * 100, 1)`% of the variance in members' overall rating of the CU's operational efficiency (adjusted *R*² = `r round(h5_sum$adj.r.squared, 2)`) (@tbl-h5-reg).
+-   The assumptions are supported overall: the relationships look linear (@fig-h5-linearity), the residuals are independent (Durbin-Watson = `r round(h5_dw$statistic, 2)`, *p* `r fmt_pe(h5_dw$p.value)`), the error variance is constant (Breusch-Pagan *p* `r fmt_pe(h5_bp$p.value)`), and multicollinearity is not an issue (largest VIF = `r round(max(h5_vif), 2)`). The residuals are not normally distributed (Shapiro-Wilk *p* `r fmt_pe(h5_shapiro$p.value)`).
+-   **H5a is supported.** Belief that the CU keeps financial information confidential positively influences the overall rating (*B* = `r b[2]`, *p* `r fmt_pe(p[2])`).
+-   **H5b is supported.** Loan application processing promptness positively influences the overall rating (*B* = `r b[3]`, *p* `r fmt_pe(p[3])`) and is the strongest predictor (Beta = `r round(h5_beta[3], 2)`).
+-   **H5c is supported.** Satisfaction with how well the CU's financial services meet members' needs positively influences the overall rating (*B* = `r b[4]`, *p* `r fmt_pe(p[4])`).
+-   **H5d is not supported.** Loan application simplicity and easiness is not significantly related to the overall rating (*B* = `r b[5]`, *p* `r fmt_pe(p[5])`).
+-   Members judge the CU's operational efficiency mainly on how quickly loans are processed and whether services meet their needs, not on how easy the application form is.
+:::
+
+# Appendix
+
+## Links
+
+-   [GitHub Pages: this report](https://jakevns.github.io/IBM6500/IC-Case31-Summary-H5a-H5d/Evans_Jake-IC-Case31-Summary-H5a-H5d.html)
+-   [GitHub Repo: assignment folder](https://github.com/jakevns/IBM6500/tree/main/IC-Case31-Summary-H5a-H5d)
