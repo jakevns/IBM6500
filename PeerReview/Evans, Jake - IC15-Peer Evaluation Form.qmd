@@ -1,0 +1,111 @@
+---
+title: "Group Member Evaluation Form"
+subtitle: "IC15 – Group Member Evaluation (Confidential)"
+author: "Jake Evans"
+date: "2026-12-08"
+format:
+  html:
+    theme: cosmo
+    toc: false
+    embed-resources: true
+    page-layout: article
+---
+
+::: {.callout-important}
+## Confidential
+This evaluation was completed independently and in the absence of other group members.
+:::
+
+## Evaluator Information
+
+|                            |                                                                   |
+|:---------------------------|:------------------------------------------------------------------|
+| **Name**                   | Jake Evans                                                        |
+| **Date**                   | December 8, 2026                                                  |
+| **Group Name / Project**   | Group 3 – Collins College Enrollment & Retention (Project P2)     |
+| **Evaluation Period**      | Week 01 through Proposal Presentation Day (CEP13 Proposal Update) |
+
+## Instructions
+
+Please evaluate your group members (including you) from 1 to 100% scale. If you believe that a member equally contribute to the group project output submitted, give them 100%. If you believe that a member did not do his or her fair share, assign a percentage less than 100%. Evaluation will be confidential. If a person receives grades that are less than 100% from more than one person, the average of peer evaluation will be weighted to group grade to determine individual grade. Each student must evaluate his/her peers in the absence of the other members to guarantee confidentiality and accuracy. Group grade won't be assigned to you until you submit it. Further if you think there was a group leader who contributed to your group's success greatly above and beyond regular group members, please identify them below and make a comment. If there is a consensus, the MVP may receive up to 10% of the group's score on top of the group score.
+
+## Member Evaluation
+
+*MVP: check mark to only one person.*
+
+| #  | Member Name           | Grade (%) | MVP (yes / no) |
+|:--:|:----------------------|:---------:|:--------------:|
+| 1  | Jake Evans (self)     | 100%      | No             |
+| 2  | Aldo Naranjo          | 100%      | No             |
+| 3  | Nik Sahami            | 100%      | No             |
+| 4  | Ruben Garcia          | 100%      | No             |
+
+## Comments on Contributions
+
+*Briefly make comments on contributions of your teammates to the project. If you gave less than a perfect grade, please justify your evaluation below.*
+
+AO numbers below follow the final order adopted after Dr. Kwok's proposal feedback in late October, when the team reordered the AOs to follow the student journey: AO1 Jake, AO2 Aldo, AO3 Nik, AO4 Ruben.
+
+### 1. Jake Evans (self) — 100%
+
+I am responsible for AO1, which focuses on identifying which digital marketing channels and content themes are most effective at generating awareness and inquiry among prospective Collins College students.
+
+During the first week of the semester, I created our team's GitHub repository and Quarto website, incorporating the Cal Poly Pomona theme, navigation bar, and To-Do page. I continued to maintain and organize the website throughout the semester.
+
+Leading up to the CEP09 proposal, I created the shared templates for Progress Reports 1 and 2 and the CEP reference document. I wrote the shared introduction for Section 2.7 and was responsible for Sections 2.4.3 (Key Competitors and Digital Strategies) and 2.5.2 (Segment Analysis). I also wrote the PR3 Faculty-Lead Discussion Document and completed my AO's evidence matrices, PR2–PR4 sections, and Chapter 3 sections covering research methods, measures, and data collection.
+
+In addition to my written contributions, I created the Chapter 1 and Section 2.7 presentation, the C&M table and questionnaire presentation, and the CEP09 proposal presentation, which included speaker notes and a presentation timer. I also put together a study guide for the team and was responsible for opening and closing our CEP09 presentation.
+
+Following CEP09, I reorganized the report so that our AOs followed the different stages of the prospective student journey. I created the IC10-2 AO method confirmation page and added the GA4 data-status section to the CEP11 data preparation report.
+
+For PR5, I completed the Chapter 2 digital marketing sections covering SEO, email marketing, paid search, social media advertising, display advertising, and conversion rate optimization. I also wrote the PR5 Faculty-Lead Discussion Document based on Dr. Kwok's ten feedback points and produced the Chapter 2 PDF.
+
+As we approached the end of the semester, I consolidated Chapters 1–3 into our final CEP content-format report, moved our hypotheses into Section 2.7, revised the language throughout the report to maintain a consistent third-person perspective, and corrected citations.
+
+On the campaign side of the project, I developed the social media boost budget request and November content calendar for Dr. Kwok and coordinated campaign posts with Taylor. I also rebuilt our CEP13 Proposal Update presentation and made revisions based on Dr. Kwok's feedback. During the presentation, I covered the prospective student journey and my AO1 slides. Finally, I produced the Fall Chapters 1–3 PDF for submission to the professors.
+
+### 2. Aldo Naranjo — 100%
+
+Aldo is responsible for AO2, which focuses on the application-to-enrollment funnel. Throughout the semester, he revised his original research objective, which initially focused on course performance, and supported each change with relevant research and citations.
+
+Leading up to CEP09, Aldo wrote his Chapter 1 subsection, PR1, and his respective sections of PR2, Chapter 2.7, and PR3. He also completed Section 2.4.1 (Market Share of Each Major Player), created the GP05 construct and measurement page, and developed a section-ownership table that helped us keep track of each team member's contributions.
+
+Aldo contributed significantly to Chapter 3 by writing the shared Data and Sampling, Data Wrangling, Sample Characteristics, and Measures sections. He also created the PR4 method-direction table and contributed to the threats portion of our SWOT analysis. Additionally, he restored files that had been removed during a full website render and helped ensure that the enrollment and sample-size figures were consistent throughout our report and presentation. He also presented his respective AO slides during CEP09.
+
+Following CEP09, Aldo took on a large portion of the technical work for our project. He created the CEP12 data analysis table page and the CEP11 data preparation report. For PR5, he revised his AO2 section within Chapter 2.7 and expanded our target market analysis by incorporating a perceptual map and examining competing majors at Cal Poly Pomona.
+
+Aldo also played a significant role in our GA4 milestones. He developed the Milestone 5 analytics mart, including the SQL queries for the sessions table, daily KPI and landing-page views, and data validation. For Milestone 6, he created the Looker Studio dashboard, which included pages for KPIs, trends, channel and device performance, and funnel analysis.
+
+Throughout the semester, Aldo consistently produced detailed, well-researched work and completed his responsibilities on time. I especially appreciated his technical contributions and attention to detail, which helped maintain consistency and accuracy throughout our project.
+
+### 3. Nik Sahami — 100%
+
+Nik is responsible for AO3, which focuses on comparing retention rates between first-time freshmen and transfer students.
+
+Leading up to CEP09, Nik completed his Chapter 1 subsection, PR1, and his respective sections of PR2, Chapter 2.7, PR3, and PR4. He also worked alongside Ruben on Sections 2.1 (Client Background), 2.2 (Current Marketing Program), 2.4.1–2.4.2, and 2.5.1.
+
+Nik contributed to several of the technical and research-related aspects of our project. He created the Qualtrics survey report page, uploaded the Tableau dashboard exports to our GitHub repository, and created and completed a large portion of the Milestone 2 Tracking QA Log. He also completed his sections of the GA4 Analytics Blueprint, wrote the Chapter 3 methods for his AO, revised the shared introduction to Chapter 3, and added his CITI certificate to our IRB package. During CEP09, he presented his respective AO slides.
+
+Following CEP09, Nik completed his portions of the IC10-2 method confirmation and CEP12 data analysis table. He also helped clean up the CEP11 data preparation report through code revisions and grammar corrections and contributed to the Milestone 5 analytics mart and Milestone 6 Looker Studio dashboard pages.
+
+Shortly before our CEP13 presentation, Nik went through Chapters 1 and 2 of our final report and made several important revisions. He updated the AO measurement language to better reflect the data we would realistically have access to and clarified the need for comparable freshman and transfer student cohorts when conducting his retention analysis. He also revised the AO4 wording and helped improve our segment analysis, perceptual map, and discussion of current marketing practices.
+
+I appreciated Nik's attention to detail, especially when it came to making sure our analytics objectives aligned with the data available to us. He remained actively involved in our GitHub repository through the end of November and helped improve the overall quality and consistency of our final report.
+
+### 4. Ruben Garcia — 100%
+
+Ruben joined our group this semester and is responsible for AO4, which focuses on understanding how community-building content on the Collins College's Instagram Reels and Stories relates to student engagement, participation, and intention to stay.
+
+Leading up to CEP09, Ruben completed his Chapter 1 subsection, PO details, PR1, and his respective sections of PR2, Chapter 2.7, and Chapter 3. He also worked alongside Nik on Sections 2.1, 2.2, 2.4.1–2.4.2, and 2.5.1 and created the initial PR3 document.
+
+Ruben created the GA4 Analytics Blueprint template and wrote its introduction and stakeholder questions. He also took the lead on organizing our IRB package, which included adding the Cayuse IRB links, screenshots, supporting PDFs, forms, and his CITI certificate. Additionally, he created and completed the PR4 template, set up the written report file, helped revise the CEP09 presentation, and presented his respective AO slides.
+
+Following CEP09, Ruben updated and re-rendered the proposal presentation and uploaded several Tableau dashboard exports to our project's data folder. These covered student belonging, engagement, fall retention, learning outcomes, alumni connection, satisfaction, time to graduation, and post-graduation outcomes. He also contributed revisions to the CEP11 data preparation report.
+
+One of Ruben's more substantial contributions following the proposal was completing the Chapter 2 SWOT analysis, which had previously been empty. He supported the analysis with relevant sources and addressed several important topics, including enrollment and retention trends, gaps in tracking, marketing capacity, and career demand.
+
+Although Ruben was less active in the GitHub repository following CEP09 than he was earlier in the semester, he still contributed meaningful work to our project. I particularly appreciated his work on the IRB package and SWOT analysis, both of which were important components of our report. Overall, I feel that Ruben contributed his fair share to the group throughout the semester.
+
+### MVP Nomination
+
+I chose not to nominate an MVP because I feel that all four group members contributed their fair share throughout the semester. Each of us was responsible for developing and defending our own AO, completing our respective sections of the progress reports, and presenting our portions of both the CEP09 proposal and the CEP13 Proposal Update. While we each contributed in different ways, I believe everyone played an important role in the overall success of our project.
