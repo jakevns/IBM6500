@@ -1,0 +1,491 @@
+---
+title: "Case 31: Measurement Model Assessment"
+author: "Jake Evans"
+date: today
+format:
+  html:
+    toc: true
+    toc-title: "Contents"
+    toc-depth: 3
+    number-sections: true
+    smooth-scroll: true
+    embed-resources: true
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Purpose and Case Context
+
+Case 31 concerns the Employees Federal Credit Union (EFCU) and a survey of its members about the credit union's employees and about how the credit union is managed and operated. This report is Step 1 of the two-step approach to SEM (Anderson & Gerbing, 1988): before any structural relationships are tested, the measurement model must show adequate reliability and construct validity. If it does not, the problems have to be addressed before moving to the structural model (Step 2, M15).
+
+The CFA covers the two Case 31 constructs measured with multiple items:
+
+-   **Attitudes toward employee proficiencies:** Q3–Q6
+-   **Attitude toward operational effectiveness:** Q9r, Q10r, Q11, Q12, and Q31–Q34
+
+# Learning Notes: CFA and Measurement Models
+
+## Reflective versus formative constructs
+
+-   **Reflective:** The latent construct is what causes the observed indicators. In the lecture's example of drunkenness, being drunk is reflected through symptoms such as blurred vision and difficulty walking straight. The arrows point from the construct to the indicators. Since the indicators are measuring the same underlying construct, we would expect them to be correlated with one another. CFA is used to evaluate reflective constructs.
+-   **Formative:** Rather than the construct causing the indicators, the indicators come together to form the construct. Using the same example, the amount of beer, wine, and liquor someone consumes contributes to how drunk they become. The arrows point from the indicators toward the construct, and the indicators do not necessarily need to be correlated. Rather than modeling these as traditional latent factors in lavaan, we can combine the indicators into an index by summing or averaging them, or use an approach such as PLS-SEM.
+-   **Single-item measures:** Some variables, such as age, income, or a response to a single rating question, are measured directly using one item. Since there are no additional indicators to evaluate, they are not included in a traditional CFA. Instead, we can include them directly in the structural model as observed variables.
+
+## Identification and degrees of freedom
+
+-   A factor generally needs **at least three indicators** to be identified on its own. When we have exactly three indicators, the model is just-identified (*df* = 0). Although the fit statistics may suggest perfect fit, we cannot actually evaluate how well the model fits the data. Including more indicators gives us additional degrees of freedom and allows us to better assess model fit.
+-   Since latent variables cannot be directly observed, we also need to establish a measurement scale for each factor. By default, lavaan uses the **marker method**, which fixes the loading of the first indicator to 1. Alternatively, we can use `std.lv = TRUE` to fix the variance of each latent factor to 1 while allowing all factor loadings to be freely estimated.
+
+## Reading lavaan output
+
+-   `Std.lv` standardizes only the latent variables, while `Std.all` standardizes both the latent and observed variables. We use the **`Std.all` column** when reporting factor loadings and correlations between factors because it allows us to compare relationships on the same scale.
+-   Once a covariance between two latent variables is standardized, it can be interpreted as a correlation.
+-   We can calculate the standardized residual variance of an item by subtracting its squared factor loading from 1. The squared loading tells us how much of the item's variance is explained by the factor, while the remaining variance is unexplained.
+-   Variances should never be negative. When we come across a negative variance, known as a Heywood case, it is an indication that there may be an issue with the model that needs to be investigated.
+
+## Evaluation criteria used in this report
+
+| Evidence | Criterion |
+|------------------------------------|------------------------------------|
+| χ²/*df* | \< 2 very good; 2–5 acceptable |
+| CFI, TLI | ≥ .90 acceptable; ≥ .95 good |
+| RMSEA | ≤ .05 good; ≤ .08 acceptable |
+| SRMR | ≤ .05 good; ≤ .08 acceptable |
+| Standardized loadings | ≥ .70 strong; .50 minimum (Hair et al., 2019; Byrne, 2016) |
+| Reliability (Cronbach's α, composite reliability) | ≥ .70 |
+| Convergent validity | Loadings large and significant; AVE ≥ .50 (CR \> .60 can offset AVE slightly below .50; Fornell & Larcker, 1981) |
+| Discriminant validity | √AVE \> inter-factor correlation (Fornell & Larcker, 1981); factor correlation significantly below 1 (Rönkkö & Cho, 2022) |
+
+: CFA evaluation criteria {#tbl-criteria}
+
+# Case 31 Constructs and Indicators
+
+| Construct | Item | Wording (Case Exhibit 31.1) | Response scale |
+|------------------|------------------|------------------|------------------|
+| Employee proficiencies | Q3 | The Credit Union employees are courteous | 1 = Strongly disagree to 5 = Strongly agree |
+|  | Q4 | ... are helpful | same |
+|  | Q5 | ... are professional | same |
+|  | Q6 | ... are always available | same |
+| Operational effectiveness | Q9 | How often do you receive a financial statement of your account activity? | 1 = Too often to 5 = Never |
+|  | Q10 | How would you rate the accuracy of your statements? | 1 = Excellent to 4 = Poor |
+|  | Q11 | Are they (statements) easy to understand? | 1 = Yes, 2 = No |
+|  | Q12 | Do you feel that the Credit Union maintains your account information in a confidential manner? | 1 = Yes, 2 = No (3 = No answer) |
+|  | Q31 | CU personnel keep my financial information confidential | 1 = Strongly disagree to 5 = Strongly agree |
+|  | Q32 | CU is prompt in processing loan applications | same |
+|  | Q33 | CU's financial services meet the needs of members | same |
+|  | Q34 | CU loan applications are simple and easy to complete | same |
+
+: Multi-item constructs and indicators {#tbl-items}
+
+**Single-item variables in the case.** The remaining Case 31 variables are each measured using a single question, so they are not included as latent factors in this CFA. These include q7r (savings rates, R1), q8r and q30 (borrowing rates, R2 and H2), q13r–q26r (awareness of individual services, R5 and H1), q37r (overall rating of the credit union's management and operation, the dependent variable for H5), and q38 (residence, the grouping variable for R4). Since each variable has its own individual score, there is no shared variance across multiple indicators that we can use to define a latent factor.
+
+# Data Preparation and Reverse Coding
+
+## Packages
+
+```{r}
+#| label: packages
+
+library(tidyverse)
+library(haven)
+library(psych)
+library(lavaan)
+library(semTools)
+library(knitr)
+```
+
+## Import and inspect the data
+
+The data file is the cleaned Case 31 file provided for the case (`Case 31 Data_efcu_4.sav`, saved beside this report as `Case31_Data_efcu_4.sav`).
+
+```{r}
+#| label: import
+
+df_raw <- read_sav("Case31_Data_efcu_4.sav")
+
+dim(df_raw)
+
+# Variable names and types for the CFA indicators
+df_raw |>
+  select(q3:q6, q9, q9_r, q10, q10_r, q11, q12, q31:q34) |>
+  glimpse()
+```
+
+The file has `r nrow(df_raw)` members and `r ncol(df_raw)` variables. The indicators are stored as labelled numeric (`dbl+lbl`) variables. The file already contains `q9_r` and `q10_r`.
+
+## Reverse coding
+
+### Original coding
+
+```{r}
+#| label: original-coding
+
+df_raw |>
+  select(q9, q10, q11, q12) |>
+  map(\(x) attr(x, "labels"))
+```
+
+All four original items are coded so that a **lower** value represents a more favorable response. For example, Q10 uses 1 = Excellent, while Q11 and Q12 use 1 = Yes. However, the Q31–Q34 and Q3–Q6 items are coded in the opposite direction, with 5 = Strongly agree. To maintain consistency across the indicators, we want each item to be coded so that **higher values represent more favorable responses**.
+
+### Recoding and verification
+
+-   **Q9r and Q10r already exist** in the dataset, so we only need to verify that they were recoded correctly rather than reversing them again.
+-   **Q11 and Q12 have not been recoded**, so we need to create two new variables, `q11r` and `q12r`, where 1 = Yes and 0 = No. In Q12, a value of 3 does not have a value label and represents the questionnaire's "No answer" response, which applies to 22 members. Following the same approach used in our earlier Case 31 data preparation, these responses are treated as missing values before recoding.
+
+```{r}
+#| label: recode
+
+df_mod <- df_raw |>
+  zap_labels() |>
+  mutate(
+    q11r = 2 - q11,                              # 1 = Yes, 0 = No
+    q12r = if_else(q12 == 3, NA_real_, 2 - q12)  # "No answer" -> NA; 1 = Yes, 0 = No
+  )
+
+# Verify the formulas behind the existing recodes
+all(df_mod$q9_r == 6 - df_mod$q9)
+all(df_mod$q10_r == 5 - df_mod$q10)
+
+# Cross-tabs: original vs. recoded
+table(Q9 = df_mod$q9, Q9r = df_mod$q9_r)
+table(Q10 = df_mod$q10, Q10r = df_mod$q10_r)
+table(Q11 = df_mod$q11, Q11r = df_mod$q11r)
+table(Q12 = df_mod$q12, Q12r = df_mod$q12r, useNA = "ifany")
+```
+
+::: {.callout-note title="Reverse-coding decisions"}
+-   **Q9r = 6 − Q9.** Verified; Q9r already reverses Q9 (5 = Too often, 1 = Never). Only two answers occur in the data: "About right" (Q9 = 3 → Q9r = 3, *n* = 99) and "Not often enough" (Q9 = 4 → Q9r = 2, *n* = 29). Within the observed range, a higher Q9r is the more favorable answer. Q9r is used as is.
+-   **Q10r = 5 − Q10.** Verified; 4 = Excellent, 1 = Poor. The assignment's model lists `Q10`, but Q10 as stored runs from 1 = Excellent to 4 = Poor and would load negatively. The Case 31 analysis table operationalizes this item as Q10r, so **Q10r is used in the CFA**.
+-   **Q11r = 2 − Q11** (new variable; 1 = Yes, 0 = No).
+-   **Q12r**: Q12 = 3 ("No answer") set to `NA`, then 2 − Q12 (new variable; 1 = Yes, 0 = No).
+
+Final indicator names in the CFA: `q3`–`q6`, `q9_r`, `q10_r`, `q11r`, `q12r`, `q31`–`q34`.
+:::
+
+## Missing values
+
+```{r}
+#| label: missing
+
+ind <- c("q3", "q4", "q5", "q6",
+         "q9_r", "q10_r", "q11r", "q12r", "q31", "q32", "q33", "q34")
+
+df_mod |>
+  summarise(across(all_of(ind), \(x) sum(is.na(x)))) |>
+  pivot_longer(everything(), names_to = "Item", values_to = "Missing") |>
+  kable()
+```
+
+The only missing values in the dataset come from the `r sum(is.na(df_mod$q12r))` members who selected "No answer" for Q12, accounting for `r round(mean(is.na(df_mod$q12r)) * 100, 1)`% of the sample. By default, lavaan uses listwise deletion, which would remove all `r sum(is.na(df_mod$q12r))` members from the analysis and leave us with only `r sum(!is.na(df_mod$q12r))` cases.
+
+Instead, we use **full information maximum likelihood** (`missing = "fiml"`), which allows us to estimate our models using the available responses from all `r nrow(df_mod)` members. Assuming the data are missing at random, this approach helps reduce potential bias and maintain statistical power rather than throwing away approximately 17% of our sample because of one unanswered question.
+
+## Descriptive statistics and distributions
+
+```{r}
+#| label: tbl-desc
+#| tbl-cap: "Descriptive statistics for the CFA indicators"
+
+df_mod |>
+  select(all_of(ind)) |>
+  describe() |>
+  as.data.frame() |>
+  rownames_to_column("Item") |>
+  select(Item, n, mean, sd, min, max, skew, kurtosis) |>
+  mutate(across(mean:kurtosis, \(x) round(x, 2))) |>
+  kable()
+```
+
+```{r}
+#| label: fig-dist
+#| fig-cap: "Response distributions for the CFA indicators"
+#| fig-width: 9
+#| fig-height: 6
+
+df_mod |>
+  select(all_of(ind)) |>
+  pivot_longer(everything(), names_to = "Item", values_to = "Value") |>
+  filter(!is.na(Value)) |>
+  mutate(Item = factor(Item, levels = ind)) |>
+  ggplot(aes(x = factor(Value))) +
+  geom_bar(fill = "#2a78d6") +
+  facet_wrap(~ Item, scales = "free_x", ncol = 4) +
+  labs(x = "Response", y = "Count") +
+  theme_minimal(base_size = 12)
+```
+
+Looking at the distributions, most responses to the employee items (Q3–Q6) fall under Agree and Strongly agree, with all four items following a similar pattern. The operational-effectiveness items, however, vary quite a bit in terms of their response formats and distributions. Q9r only has two observed values, while Q11r has very little variation (`r sum(df_mod$q11r == 1)` Yes vs. `r sum(df_mod$q11r == 0)` No). Both Q11r and Q12r are binary variables, Q10r uses a 4-point rating scale, and Q31–Q34 use 5-point agreement scales with varying distributions. One potential concern is the lack of variation in Q11r, which may make it difficult for this item to have a strong relationship with the other indicators. This is something to keep in mind when evaluating the operational-effectiveness factor.
+
+# Hypothesized Measurement Model
+
+```{r}
+#| label: lists
+
+# Lists to hold models and fits
+models <- list()
+fits <- list()
+```
+
+```{r}
+#| label: m1-spec
+
+models$m1 <- '
+  Employee_Proficiencies    =~ q3 + q4 + q5 + q6
+  Operational_Effectiveness =~ q9_r + q10_r + q11r + q12r + q31 + q32 + q33 + q34
+'
+```
+
+-   **Indicators:** Q3–Q6 are used to measure *Employee Proficiencies*, while Q9r, Q10r, Q11r, Q12r, and Q31–Q34 are used to measure *Operational Effectiveness*.
+-   **Distinct but related:** Both constructs measure how members evaluate the same credit union. We would expect members who have positive experiences with employees to also have favorable opinions of the credit union's operations, resulting in a positive correlation between the two factors. However, they measure different aspects of the credit union. Employee Proficiencies focuses on the people serving members, while Operational Effectiveness focuses on services, statements, confidentiality, and loan processes. We would therefore expect the factors to be related without being so highly correlated that they essentially measure the same thing. By default, lavaan's `cfa()` function allows the covariance between these factors to be freely estimated.
+-   **Identification:** Both factors have at least four indicators. Using the marker method, the first loading of each factor (Q3 and Q9r) is fixed to 1. With 12 observed variables, we have 12 × 13 / 2 = 78 unique variances and covariances. Since FIML also estimates intercepts, we include 12 means, giving us a total of 90 known values. The model estimates 37 parameters (10 free loadings, 12 residual variances, 2 factor variances, 1 factor covariance, and 12 intercepts). Subtracting the number of estimated parameters from the number of known values gives us *df* = 90 − 37 = 53. Since we have positive degrees of freedom, the model is over-identified, allowing us to evaluate its overall fit.
+-   **Single-item constructs:** These are excluded from the CFA because a single indicator does not provide enough information on its own to distinguish true-score variance from measurement error. As a result, there is no separate measurement model to evaluate for these variables.
+
+# R/lavaan Analysis
+
+## Estimate the hypothesized model (M1)
+
+```{r}
+#| label: m1-fit
+
+fits$m1 <- cfa(models$m1, data = df_mod, missing = "fiml")
+
+summary(fits$m1, fit.measures = TRUE, standardized = TRUE)
+```
+
+## Core fit-measures function
+
+```{r}
+#| label: core-fit-fn
+
+core_fit <- c("npar", "chisq", "df", "pvalue", "cfi", "tli",
+              "rmsea", "rmsea.ci.lower", "rmsea.ci.upper", "srmr")
+
+core_fit_measures <- function(fit, fit_indices = core_fit, digits = 3) {
+  fitMeasures(fit, fit_indices) |>
+    as.data.frame() |>
+    rownames_to_column("measure") |>
+    as_tibble() |>
+    pivot_wider(names_from = measure, values_from = 2) |>
+    mutate(across(everything(), as.numeric),
+           chisq_df = chisq / df) |>
+    relocate(chisq_df, .after = df) |>
+    round(digits)
+}
+```
+
+# CFA Results
+
+## Model identification
+
+```{r}
+#| label: m1-ident
+
+c(npar = fitMeasures(fits$m1, "npar"),
+  df = fitMeasures(fits$m1, "df"),
+  n_used = lavInspect(fits$m1, "nobs"))
+
+# Any negative variances?
+parameterEstimates(fits$m1) |>
+  filter(op == "~~", lhs == rhs, est < 0)
+```
+
+lavaan estimated `r fitMeasures(fits$m1, "npar")` parameters with *df* = `r fitMeasures(fits$m1, "df")`, matching the hand calculation, using all `r lavInspect(fits$m1, "nobs")` cases. The model converged and there are no negative variances.
+
+## Model fit
+
+```{r}
+#| label: tbl-m1-fit
+#| tbl-cap: "Fit of the hypothesized model (M1)"
+
+fit_m1 <- core_fit_measures(fits$m1)
+fit_m1 |> kable()
+```
+
+::: {.callout-warning title="M1 fit is poor"}
+-   χ²(`r fit_m1$df`) = `r fit_m1$chisq`, *p* \< .001; χ²/*df* = `r fit_m1$chisq_df`, inside the 2–5 range.
+-   CFI = `r fit_m1$cfi` and TLI = `r fit_m1$tli`, both below .90.
+-   RMSEA = `r fit_m1$rmsea`, 90% CI \[`r fit_m1$rmsea.ci.lower`, `r fit_m1$rmsea.ci.upper`\]. Even the lower bound is above .08.
+-   SRMR = `r fit_m1$srmr`, above .08.
+
+Only χ²/*df* is acceptable. The model-implied covariances do not reproduce the observed covariances well.
+:::
+
+## Standardized loadings
+
+```{r}
+#| label: loading-fn
+
+item_labels <- c(
+  q3 = "Employees courteous", q4 = "Employees helpful",
+  q5 = "Employees professional", q6 = "Employees always available",
+  q9_r = "Statement frequency", q10_r = "Statement accuracy",
+  q11r = "Statements easy to understand", q12r = "Account info kept confidential (Y/N)",
+  q31 = "Personnel keep financial info confidential", q32 = "Prompt loan processing",
+  q33 = "Services meet members' needs", q34 = "Loan applications simple"
+)
+
+loading_band <- function(x) {
+  case_when(
+    x >= .70 ~ "Strong",
+    x >= .60 ~ "Moderate to strong",
+    x >= .50 ~ "Moderate",
+    x >= .40 ~ "Weak",
+    TRUE     ~ "Very weak"
+  )
+}
+
+loading_table <- function(fit) {
+  standardizedSolution(fit) |>
+    filter(op == "=~") |>
+    transmute(Factor = str_replace(lhs, "_", " "),
+              Item = rhs,
+              Wording = item_labels[rhs],
+              `Std. loading` = round(est.std, 3),
+              SE = round(se, 3),
+              z = round(z, 2),
+              p = if_else(pvalue < .001, "< .001", sprintf("%.3f", pvalue)),
+              Strength = loading_band(est.std))
+}
+```
+
+```{r}
+#| label: tbl-m1-load
+#| tbl-cap: "Standardized factor loadings (Std.all), M1"
+
+load_m1 <- loading_table(fits$m1)
+load_m1 |> kable()
+```
+
+```{r}
+#| label: m1-load-values
+#| include: false
+
+std_m1 <- standardizedSolution(fits$m1)
+lam <- function(item, s = std_m1) sprintf("%.2f", s$est.std[s$op == "=~" & s$rhs == item])
+ep_rng <- range(std_m1$est.std[std_m1$op == "=~" & std_m1$lhs == "Employee_Proficiencies"])
+```
+
+-   **Employee Proficiencies:** all four loadings are strong (`r sprintf("%.2f", ep_rng[1])` to `r sprintf("%.2f", ep_rng[2])`) and significant. Q4 (helpful) is the strongest at `r lam("q4")`.
+-   **Operational Effectiveness:** only Q32 (prompt loan processing, `r lam("q32")`) reaches the .60 level. Q33 (`r lam("q33")`) is weak, and Q10r, Q31, Q11r, Q34, and Q9r are very weak (`r lam("q9_r")` to `r lam("q10_r")`). Q12r loads at `r lam("q12r")`, which is negative and not significant.
+
+## Latent-factor correlation
+
+```{r}
+#| label: m1-cor
+
+lavInspect(fits$m1, "cor.lv")
+
+std_m1 |> filter(op == "~~", lhs != rhs) |>
+  select(lhs, rhs, est.std, se, z, pvalue, ci.lower, ci.upper)
+```
+
+```{r}
+#| label: m1-r
+#| include: false
+
+r_m1 <- std_m1 |> filter(op == "~~", lhs != rhs)
+```
+
+The two factors correlate at *r* = `r sprintf("%.2f", r_m1$est.std)` (95% CI \[`r sprintf("%.2f", r_m1$ci.lower)`, `r sprintf("%.2f", r_m1$ci.upper)`\], *p* \< .001): members who rate the employees favorably also tend to rate the operations favorably, as expected.
+
+## Reliability and convergent validity
+
+```{r}
+#| label: reliability
+
+# Cronbach's alpha (tau-equivalent reliability)
+alpha_m1 <- unlist(compRelSEM(fits$m1, tau.eq = TRUE, obs.var = TRUE))
+# Composite reliability (omega)
+cr_m1 <- unlist(compRelSEM(fits$m1))
+# Average variance extracted
+ave_m1 <- unlist(AVE(fits$m1))
+
+alpha_m1; cr_m1; ave_m1
+```
+
+```{r}
+#| label: tbl-m1-rel
+#| tbl-cap: "Reliability and convergent validity, M1"
+
+rel_m1 <- tibble(
+  Factor = names(alpha_m1),
+  `Cronbach's alpha` = round(alpha_m1, 3),
+  `Composite reliability` = round(cr_m1, 3),
+  AVE = round(ave_m1, 3)
+)
+rel_m1 |> kable()
+```
+
+::: {.callout-important title="Reliability and convergent validity"}
+-   **Employee Proficiencies:** α = `r sprintf("%.2f", alpha_m1[1])`, CR = `r sprintf("%.2f", cr_m1[1])`, AVE = `r sprintf("%.2f", ave_m1[1])`. All four loadings are strong and significant, and the factor explains more than half of the items' variance. The items describe one coherent idea (how members experience the staff), and the numbers agree. This construct is reliable and shows convergent validity.
+-   **Operational Effectiveness:** α = `r sprintf("%.2f", alpha_m1[2])`, CR = `r sprintf("%.2f", cr_m1[2])`, AVE = `r sprintf("%.2f", ave_m1[2])`. Reliability is well below .70, and AVE is far below .50. The CR \> .60 exception does not apply. Even though seven of the eight loadings are statistically significant, significance only means they differ from zero; the factor explains under a fifth of the items' variance. This construct fails both reliability and convergent validity.
+:::
+
+## Discriminant validity
+
+### Fornell–Larcker criterion
+
+```{r}
+#| label: fornell-larcker
+
+sqrt(ave_m1)
+lavInspect(fits$m1, "cor.lv")
+```
+
+-   Employee Proficiencies: √AVE = `r sprintf("%.2f", sqrt(ave_m1[1]))` \> *r* = `r sprintf("%.2f", r_m1$est.std)`. Passes.
+-   Operational Effectiveness: √AVE = `r sprintf("%.2f", sqrt(ave_m1[2]))` \< *r* = `r sprintf("%.2f", r_m1$est.std)`. Fails, because its own items share so little variance with it that the factor shares more with Employee Proficiencies than with its own indicators.
+
+### Constrained-correlation test (Rönkkö & Cho, 2022)
+
+```{r}
+#| label: disc-validity
+
+fits$m1_std <- cfa(models$m1, data = df_mod, missing = "fiml", std.lv = TRUE)
+
+dv_m1 <- discriminantValidity(fits$m1_std, cutoff = 0.9, merge = FALSE, level = 0.95)
+dv_m1
+```
+
+The test fixes the factor correlation to 1 and compares that model with M1. Δχ²(`r dv_m1[["Df diff"]]`) = `r sprintf("%.2f", dv_m1[["Chisq diff"]])`, *p* = `r sprintf("%.3f", dv_m1[["Pr(>Chisq)"]])`, so the correlation is significantly below 1, and the upper bound of its confidence interval (`r sprintf("%.2f", dv_m1$ci.upper)`) is below the .90 cutoff. Statistically, the two factors are not the same construct. That evidence is weakened by the Fornell–Larcker failure: a factor whose indicators barely cohere is hard to distinguish from anything with confidence.
+
+## Possible model problems
+
+Overall, the hypothesized model does not fit the data well, and most of the issues appear to come from Operational Effectiveness. All four Employee Proficiencies indicators have strong factor loadings, while seven of the eight Operational Effectiveness indicators have loadings below .50. Q12r also has a negative loading, despite being recoded in a favorable direction.
+
+-   **One coherent factor?** Looking at the results, I do not think these items work well together as a single reflective factor. We would expect indicators of the same underlying construct to have relatively strong relationships with one another. However, these items measure several different aspects of the credit union's operations, including how frequently statements arrive (Q9r), statement accuracy (Q10r), how easy statements are to understand (Q11r), confidentiality (Q12r, Q31), loan processing (Q32, Q34), and whether the services meet members' needs (Q33). A member could be satisfied with one aspect of the credit union's operations but dissatisfied with another. This helps explain why a single factor accounts for relatively little of the variance in these items.
+-   **Response formats.** Another potential issue is that the indicators use four different response formats. Q9r is a frequency question with only two observed responses, Q10r uses a 4-point rating scale, Q11r and Q12r are yes/no questions, and Q31–Q34 use 5-point agreement scales. In the Case 31 analysis table, Q9r, Q11, and Q12 are classified as nominal variables. Q11r also has very little variation, with `r sum(df_mod$q11r == 1)` members responding Yes and only `r sum(df_mod$q11r == 0)` responding No. These differences in measurement scales and response distributions may contribute to weaker factor loadings, especially since our maximum-likelihood CFA treats the indicators as continuous variables.
+-   **Q12r.** Both Q12 and Q31 ask members whether they believe the credit union keeps their information confidential. Since both items are measuring a similar concept, I would expect Q12r to have a positive factor loading. Instead, the loading is negative and statistically nonsignificant. This raises some concerns about how members interpreted the question or how their responses were recorded, although we cannot determine the exact reason from these results alone.
+
+Despite these findings, no modifications were made to the original hypothesized model.
+
+# Interpretation and Conclusion
+
+**Is the two-factor model defensible for a structural model?** Based on the results, I would not recommend moving forward with the two-factor model as it is currently specified. Employee Proficiencies performs well as a latent construct, while Operational Effectiveness does not.
+
+-   **Strongest evidence:** Employee Proficiencies performs well across the different measures of reliability and validity. The factor loadings range from .74 to .91, with a Cronbach's alpha of .87, composite reliability (CR) of .88, and average variance extracted (AVE) of .63. The construct also passes the Fornell–Larcker criterion. Based on these results, I feel comfortable including Employee Proficiencies as a latent variable in the structural model.
+-   **Most important limitation:** Operational Effectiveness does not meet the requirements for reliability or convergent validity. The indicators do not share enough variance to suggest that they are all measuring the same underlying construct. This also appears to be a major contributor to the poor fit of our hypothesized model.
+-   **Qualification:** I would not recommend using Operational Effectiveness as a multi-item latent variable in its current form. The negative relationship between Q12r and Q31 is also worth noting, as it raises concerns about how members responded to Q12 or how their responses were recorded.
+-   **Before testing structural hypotheses:** We need to establish a reliable and valid measurement model before examining the structural relationships. Employee Proficiencies can remain a latent variable measured by Q3–Q6. For Operational Effectiveness, I would recommend selecting one or two items to use as observed measures instead. These items should be selected based on both theoretical reasoning, considering how closely the question wording aligns with the construct, and empirical evidence, considering which items had the strongest factor loadings.
+
+It is important to remember that the purpose of this CFA is to determine how well the observed indicators measure their respective constructs. At this stage, we have not tested any of the Case 31 hypotheses. Although we estimated a correlation between Employee Proficiencies and Operational Effectiveness, this only describes the relationship between the two constructs and does not establish that one influences or causes changes in the other.
+
+# References
+
+Anderson, J. C., & Gerbing, D. W. (1988). Structural equation modeling in practice: A review and recommended two-step approach. *Psychological Bulletin, 103*(3), 411–423.
+
+Byrne, B. M. (2016). *Structural equation modeling with AMOS: Basic concepts, applications, and programming* (3rd ed.). Routledge.
+
+Fornell, C., & Larcker, D. F. (1981). Evaluating structural equation models with unobservable variables and measurement error. *Journal of Marketing Research, 18*(1), 39–50.
+
+Hair, J. F., Black, W. C., Babin, B. J., & Anderson, R. E. (2019). *Multivariate data analysis* (8th ed.). Cengage.
+
+Rönkkö, M., & Cho, E. (2022). An updated guideline for assessing discriminant validity. *Organizational Research Methods, 25*(1), 6–47.
+
+Rosseel, Y. (2012). lavaan: An R package for structural equation modeling. *Journal of Statistical Software, 48*(2), 1–36.
+
+# Appendix: Reproducibility and Publication Links
+
+-   [GitHub Repository](https://github.com/jakevns/IBM6500/tree/main/M13)
+-   [GitHub Pages Report](https://jakevns.github.io/IBM6500/M13/Evans_Jake-M13-Case31-Measurement-Model.html)
